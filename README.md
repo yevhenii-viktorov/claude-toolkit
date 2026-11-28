@@ -20,6 +20,16 @@ Drop into any project root, or merge into `~/.claude/CLAUDE.md` for global use.
 | [grill-me](./skills/grill-me) | Manual shortcut that starts `grilling`. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [grilling-old](./skills/grilling-old) | Earlier version of `grilling` that asks one question at a time. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [grill-me-old](./skills/grill-me-old) | Manual shortcut that starts `grilling-old`. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [loop-me](./skills/loop-me) | Grill yourself into workflow specs over several sessions (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [handoff](./skills/handoff) | Compact the conversation into a handoff document for another agent (manual). | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [claude-handoff](./skills/claude-handoff) | Hand the conversation to a fresh background agent via `claude --bg` (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [teach](./skills/teach) | Teach a skill or concept over several sessions, using the current folder as the workspace (manual). | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [to-questionnaire](./skills/to-questionnaire) | Turn a decision you can't answer alone into a questionnaire for someone who can (manual). | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [wait-what](./skills/wait-what) | Re-pitch the last message when it didn't land (manual). | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [writing-for-agents](./skills/writing-for-agents) | How to write skills, AGENTS.md/CLAUDE.md and other docs agents read. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [writing-fragments](./skills/writing-fragments) | Grilling session that mines raw fragments for a future article (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [writing-beats](./skills/writing-beats) | Shape an article as a journey of beats, one beat at a time (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [writing-shape](./skills/writing-shape) | Shape raw material into an article paragraph by paragraph (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [backlog](./skills/backlog) | Keep a repo's deferred work in `docs/backlog/`, one file per item. | [umputun/cc-thingz](https://github.com/umputun/cc-thingz) |
 | [run-plan](./skills/run-plan) | Execute a PLAN.md file (manual). | [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources) |
 | [whats-next](./skills/whats-next) | Write a handoff document for continuing in a fresh session (manual). | [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources), modified |
