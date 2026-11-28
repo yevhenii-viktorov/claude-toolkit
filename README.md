@@ -20,6 +20,8 @@ Drop into any project root, or merge into `~/.claude/CLAUDE.md` for global use.
 | [grill-me](./skills/grill-me) | Manual shortcut that starts `grilling`. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [grilling-old](./skills/grilling-old) | Earlier version of `grilling` that asks one question at a time. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [grill-me-old](./skills/grill-me-old) | Manual shortcut that starts `grilling-old`. | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [grill-with-docs](./skills/grill-with-docs) | Grilling session that also writes the project's glossary and ADRs as you go (manual). | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [domain-modeling](./skills/domain-modeling) | Build and sharpen a project's domain model in `GLOSSARY.md` and ADRs. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [loop-me](./skills/loop-me) | Grill yourself into workflow specs over several sessions (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [handoff](./skills/handoff) | Compact the conversation into a handoff document for another agent (manual). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [claude-handoff](./skills/claude-handoff) | Hand the conversation to a fresh background agent via `claude --bg` (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
