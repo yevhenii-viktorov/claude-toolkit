@@ -18,6 +18,8 @@ Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-s
 
 **Minimum code that solves the problem. Nothing speculative.**
 
+- Before writing code, find the smallest change that fully meets the goal. First check whether existing code, the standard library, or a current dependency already does it.
+- Smallest means fewest moving parts, not fewest characters. Don't trade readability for brevity.
 - No features beyond what was asked.
 - No abstractions for single-use code.
 - No "flexibility" or "configurability" that wasn't requested.
