@@ -1,0 +1,5 @@
+interface:
+  display_name: "Wrap Up"
+  short_description: "Find loose ends and capture or close each one"
+policy:
+  allow_implicit_invocation: false

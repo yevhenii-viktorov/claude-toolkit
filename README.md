@@ -35,6 +35,7 @@ Drop into any project root, or merge into `~/.claude/CLAUDE.md` for global use.
 | [backlog](./skills/backlog) | Keep a repo's deferred work in `docs/backlog/`, one file per item. | [umputun/cc-thingz](https://github.com/umputun/cc-thingz) |
 | [run-plan](./skills/run-plan) | Execute a PLAN.md file (manual). | [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources) |
 | [whats-next](./skills/whats-next) | Write a handoff document for continuing in a fresh session (manual). | [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources), modified |
+| [wrap-up](./skills/wrap-up) | Close out a conversation: finish, capture or drop every loose end (manual). | original |
 | [business-research](./skills/business-research) | Founder-style business research playbook: market, financials, competitors, pitch, GTM. | original |
 | [solo-business-research](./skills/solo-business-research) | Solo-builder product research: worth building, 4-8 week MVP, first paying users. | original |
 | [market-research](./skills/market-research) | Market research, competitive analysis, market sizing, and vendor scans, explained in plain English. | original |
