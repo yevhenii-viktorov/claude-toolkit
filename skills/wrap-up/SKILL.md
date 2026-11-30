@@ -1,59 +1,74 @@
 ---
 name: wrap-up
-description: Close out the current conversation: finish, capture or drop every loose end, including actions on the thread itself.
-argument-hint: "Anything specific to make sure is captured?"
+description: Close out the current conversation: find every loose end, then finish, capture or drop each one.
+argument-hint: "Anything that must be captured?"
 disable-model-invocation: true
 ---
 
 # Wrap up
 
-Close out this conversation so nothing in it is lost when it ends. Every **loose end** leaves with a disposition: done now, captured somewhere durable, or dropped on purpose. If the user passed arguments, treat them as loose ends that must appear in the list.
+Close out this conversation so nothing in it is lost when it ends. Every **loose end** leaves with a destination the user approved. Anything named in the arguments is a loose end that must appear in the list.
+
+The thread belongs to the user: leave its title and state as they are. "We are done here." is how you tell them it is safe to settle.
 
 ## 1. Sweep
 
-Reread the whole conversation from the first message, and list every loose end:
+List every loose end in the conversation, from the first message:
 
 - work asked for or promised that is unfinished, or finished but unverified (tests not run, change never tried)
 - side findings: a bug, smell or risk that was noticed and left alone
 - ideas, follow-ups, and "later" or "out of scope" remarks, from the user or from you
 - open questions and decisions still waiting on the user
-- state left behind: uncommitted or unpushed changes, branches and worktrees, background processes, subagents, PR watches, scheduled tasks, temp files
-- the conversation itself: a title that no longer fits, a thread to settle or archive, work that should continue in a fresh session, a lasting preference worth remembering
+- state left behind: uncommitted or unpushed changes, branches and worktrees, background processes, subagents and delegated tasks, PR watches, scheduled tasks, temp files. Check these against the environment, not memory.
+- the conversation itself: context worth carrying into a fresh session, a correction or preference worth remembering
 
-Check the state items against the environment, not memory: `git status`, unpushed commits, and the background work you started.
+**Compacted conversations.** When part of this conversation survives only as a compaction summary, dispatch a subagent to read the transcript before the last compaction, following [transcripts.md](transcripts.md). It returns one line per candidate loose end, with a short quote and whether that same part already resolved it. Merge its lines into your list, dropping any you can see were resolved after the compaction.
 
-Done when every turn has been read and each loose end is one line in your list.
+Done when every turn has been accounted for and each loose end is one line in your list.
 
 ## 2. Nothing left
 
-If the list is empty, say so in two lines at most, naming what you checked, and stop.
+If the list is empty, say in one line what you checked, then end with "We are done here."
 
 ## 3. Propose
 
-Print the list as ordinary output, numbered, one line per item: what it is, its recommended destination, and why.
+Print the list as ordinary output, numbered, one line per item: what it is, its destination, and why.
 
-- **do now**: small enough to finish here (commit, push, stop a server, delete a temp file, run the missing test)
-- **backlog**: real repo work that is not happening now, via the `backlog` skill. It needs a Git repo the item belongs to; when the work happened outside one, name the repo or recommend **note**.
-- **note**: an idea, plan or research result worth keeping outside a repo, via `obsidian-idea`
-- **session**: an action on the conversation itself: rename, settle or archive the thread with the host's thread tools, hand unfinished work to a fresh session with `handoff`, save a lasting preference to memory
-- **drop**: not worth keeping; the reason is part of the line
+| Destination | Use for | How |
+|---|---|---|
+| do now | a mechanical closer with no design decision, minutes of work: commit, push, stop a server, delete a temp file, run a skipped test | here and now; the line names the exact action and target ("push `main` to `origin`") |
+| backlog | real repo work that is not happening now | `backlog` skill, once per repo; needs the Git repo the item belongs to |
+| note | an idea, plan or research result worth keeping outside a repo | `obsidian-idea` skill, one note per idea |
+| handoff | unfinished work whose context would be lost, to continue in a fresh session the user starts | `handoff` skill |
+| memory | a correction to how you work, a stated preference, or a non-obvious fact future sessions need; nothing that only mattered here or that the repo or CLAUDE.md already records | the host's memory system, under its own rules; a host without one has no memory destination |
+| drop | not worth keeping | nothing; the reason goes on the line |
 
-Route to any other skill or tool this session lists when it fits better, such as an issue tracker or a todo list. When a destination's skill or tool is missing from the session, say so and recommend another destination.
+Use any other capture skill or tool this session lists when it fits better than the table, such as an issue tracker or a todo list. When a destination's skill or tool is missing from the session, say so and pick another.
 
-Then ask with **AskUserQuestion**, recommended option first: apply every recommendation as proposed, or decide per item. Per item, ask one question per item, four per call, until every item has an answer.
+An item you cannot route confidently gets `?` instead of a destination.
+
+Then ask with AskUserQuestion, or a plain numbered question where the host has no such tool:
+
+- **Apply all as proposed** (recommended): covers every item that has a destination.
+- **Decide per item**: one question per item, four per call, until every item has an answer.
+- **Cancel**
+
+Each `?` item gets its own question listing its likely destinations, whatever the answer above.
 
 ## 4. Route
 
-Carry out only what the user approved:
+Carry out only approved items, in this order:
 
-- **do now**: do it and verify it.
-- **backlog**: invoke the `backlog` skill once with all backlog items; it owns the item format, branch check, dedupe and commit offer.
-- **note**: invoke the notes skill, one note per idea.
-- **session**: run the thread action, handoff or memory write. Do these last, after everything else is captured.
-- **drop**: nothing to do.
+1. **do now**: commits and pushes first, so the index is clean when `backlog` stages its own files. Approving the line is the permission, including for a push or anything else other people will see. When one fails, stop that item, report the failure, and ask again where it goes: fixing it is new work.
+2. **backlog**: one `backlog` invocation per repo with all of that repo's items; it owns the item format, branch check, dedupe and commit offer.
+3. **note**
+4. **memory**
+5. **handoff** last, so the document reflects how everything else ended.
 
 Write every captured item for a reader who never saw this conversation: what it is, where it lives, why it was left, and what would settle it.
 
 ## 5. Report
 
-End with a short ledger: each item and where it went (file path, link, or "done" / "dropped"), plus anything the user chose to leave open. When the ledger has nothing open, say the conversation is safe to close.
+End with a short ledger: each item and where it went (file path, link, "done" or "dropped"). Name anything still open. When nothing is open, the last line is exactly:
+
+We are done here.
