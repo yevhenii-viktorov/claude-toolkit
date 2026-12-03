@@ -32,7 +32,7 @@ If the list is empty, say in one line what you checked, then end with "We are do
 
 ## 3. Propose
 
-Print the list as ordinary output, numbered, one line per item: what it is, its destination, and why.
+Show the user the list, numbered, one line per item: what it is, its destination, and why. Text written before a tool call may reach the user only as a one-line summary, so show the list with a tool that displays text verbatim mid-turn where the session has one (in T3 Code, `send_to_user`); otherwise print it as ordinary output.
 
 | Destination | Use for | How |
 |---|---|---|
@@ -47,7 +47,7 @@ Use any other capture skill or tool this session lists when it fits better than 
 
 An item you cannot route confidently gets `?` instead of a destination.
 
-Then ask with AskUserQuestion, or a plain numbered question where the host has no such tool:
+Then ask with AskUserQuestion, or a plain numbered question where the host has no such tool. The question dialog may be all the user sees, so make every question self-contained: the main question names each item by number, short label and destination, and a per-item question names its item and proposed destination.
 
 - **Apply all as proposed** (recommended): covers every item that has a destination.
 - **Decide per item**: one question per item, four per call, until every item has an answer.
