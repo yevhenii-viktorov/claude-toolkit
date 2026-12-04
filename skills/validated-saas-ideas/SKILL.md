@@ -1,9 +1,9 @@
 ---
-name: wedge-saas
-description: Find a ranked top 5 of self-serve SaaS ideas in already-validated markets, each winning on one visible wedge over a paying incumbent, buildable in two weeks and priced $3 to $15/mo. Use when the user says "wedge", asks what SaaS to build next, wants a fallback startup idea, or wants to apply the "better Linktree alternative" playbook. For judging one idea the user already has, use solo-business-research instead.
+name: validated-saas-ideas
+description: Find a ranked top 5 of self-serve SaaS ideas in already-validated markets, each winning on one visible wedge over a paying incumbent, buildable in two weeks and priced $3 to $15/mo. Use when the user asks for validated SaaS ideas, asks what SaaS to build next, wants a fallback startup idea, or wants to apply the "better Linktree alternative" playbook. For judging one idea the user already has, use solo-business-research instead.
 ---
 
-# Wedge SaaS
+# Validated SaaS ideas
 
 Find ideas that follow one proven playbook: a solo founder built a better-looking Linktree alternative in two weeks, charged ~$5/mo and grew it to $31.5K MRR. The validation is the incumbent's paying customers plus searchable demand. Customer interviews are out of scope: the paid plan and the ads answer the question after launch.
 
