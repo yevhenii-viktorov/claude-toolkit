@@ -14,7 +14,7 @@ What produced real evidence in a three-model research run (December 2026), and w
 | Source | Use | Reliability |
 |---|---|---|
 | TrustMRR (`trustmrr <category>`) | Payment-verified MRR for small players; shows ceiling and floor ($179 MRR is a saturation warning) | High, but open the listing directly and check the verified badge; search summaries mix up rows |
-| Open-metrics / open-startup pages (`"<vendor> open startup"`, `"<vendor> paying accounts"`) | Founder-published MRR and account counts | High |
+| Open-metrics / open-startup pages (`"<vendor> open startup"`, `"<vendor> paying accounts"`) | Founder-published MRR and account counts | Medium-high: founder-published, not payment-verified |
 | Indie Hackers milestone posts (`indiehackers.com/product/<name>`) | Dated founder-reported MRR | Medium-high |
 | Starter Story, Superframeworks, First MRR case studies | Revenue plus main acquisition channel | Medium, secondhand; check dates |
 | GetLatka, Growjo, ZoomInfo, LeadIQ, Similarweb bands | Order of magnitude only | Low: disagree by 10×, some values are templates |

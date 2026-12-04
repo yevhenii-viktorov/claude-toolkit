@@ -34,7 +34,7 @@ At least 15 candidates. Seed from the triggers, then from categories with a know
 For every candidate that survives a first glance, collect and cite:
 
 - **Incumbent proof**: revenue, paying accounts or traffic, current prices read from the vendor's own pricing page.
-- **Indie proof**: a small or solo product making money in the same category. Payment-verified (TrustMRR, open-metrics pages) beats self-reported beats estimator.
+- **Indie proof**: a small or solo product making money in the same category. Payment-verified (TrustMRR) beats founder-published open metrics, which beat self-reported posts, which beat estimators.
 - **Search**: volume and CPC for the exact ad terms, recent and for the target market. Use a real keyword source; generic web search does not return these. Record a missing value as missing and score it as uncertainty, never as zero or as a guess.
 - **Complaints**: recurring themes in reviews, forums and the incumbent's own community.
 - **Shipped check**: search the incumbent's and top challengers' help docs for your exact edge. If it already ships, the edge is gone.
@@ -50,7 +50,7 @@ Tag every claim **VERIFIED** (with URL, and say when it's only a vendor claim) o
 
 ## 6. Score and cut to 5
 
-Score 1 to 5 per criterion, weights in brackets: demand proof (×2), edge clarity (×2), two-week build (×1.5), search fit and payback (×1.5), retention (×1), loop (×1), competition (×1), commodity safety (×1). Max 55. Demand proof scores 5 only with VERIFIED revenue, and 4 at most without indie proof in the category. Show the full long list as one table. Break ties toward payment-verified indie proof, then a fresher trigger. When the top scores sit within a few points, say so and choose by stated reasons.
+Score 1 to 5 per criterion, weights in brackets: demand proof (×2), edge clarity (×2), two-week build (×1.5), search fit and payback (×1.5), retention (×1), loop (×1), competition (×1), commodity safety (×1). Max 55. Demand proof scores 5 only with VERIFIED revenue, and 4 at most without indie proof in the category. Show the full long list as one table. Break ties toward the stronger indie proof tier, then a fresher trigger. When the top scores sit within a few points, say so and choose by stated reasons.
 
 ## 7. Write the output
 
@@ -62,13 +62,13 @@ For each of the top 5:
 - Pricing: free / main / higher tier.
 - First three channels, with exact search-ad keywords.
 - Biggest risks.
-- Kill criteria, two kinds. Channel kill: paid-channel cost per paying user above the step 5 ceiling means stop ads. Product kill: paying users or MRR below a number by a date, counting all channels; measure retention only on cohorts old enough to qualify.
+- Kill criteria, two kinds. Channel kill: paid-channel cost per paying user above the step 5 ceiling (for one-off purchases, first-purchase revenue below ad spend) means stop ads. Product kill: paying users or MRR below a number by a date, counting all channels; measure retention only on cohorts old enough to qualify.
 
 End with a human check list: the search volumes and CPCs a person must confirm in Google Keyword Planner (it needs a Google Ads account) before any ad spend.
 
 Then give a single pick with the reason, a runner-up, and an "also considered" table with one-line reasons for each cut. If the pick has no indie proof, say so in the pick paragraph.
 
-When the user wants a standalone project, write it as `README.md` (playbook, status, next step) plus `TOP5.md` (the output above) in a new git repo.
+Save the output where the user keeps research; ask if you don't know. Create a new repo only when the user asks for one.
 
 ## Council runs
 
