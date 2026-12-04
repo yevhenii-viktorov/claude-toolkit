@@ -39,7 +39,7 @@ Drop into any project root, or merge into `~/.claude/CLAUDE.md` for global use.
 | [business-research](./skills/business-research) | Founder-style business research playbook: market, financials, competitors, pitch, GTM. | original |
 | [solo-business-research](./skills/solo-business-research) | Solo-builder product research: worth building, 4-8 week MVP, first paying users. | original |
 | [market-research](./skills/market-research) | Market research, competitive analysis, market sizing, and vendor scans, explained in plain English. | original |
-| [research-validated-saas-ideas](./skills/research-validated-saas-ideas) | Top 5 SaaS ideas in validated markets, each winning on one visible wedge, buildable in two weeks. | original |
+| [research-validated-saas-ideas](./skills/research-validated-saas-ideas) | Top 5 SaaS ideas in validated markets, each winning on one visible edge, buildable in two weeks. | original |
 | [council](./skills/council) | Two-provider review council, with a prompted single-provider fallback. | [t3dotgg/tstack](https://github.com/t3dotgg/tstack), modified |
 | [council-plus-fable](./skills/council-plus-fable) | Council with Claude Fable as a third member. | based on [t3dotgg/tstack](https://github.com/t3dotgg/tstack) `council` |
 | [sol-loop](./skills/sol-loop) | Review changes with GPT Sol in a loop before filing a PR. | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) |

@@ -34,7 +34,7 @@ Read the vendor's pricing page directly (`site:<vendor> pricing`). G2, Capterra 
 
 - Capterra, GetApp, Trustpilot and browser add-on 1-star reviews: reliable for recurring themes.
 - Reddit: appending "reddit" to a web query surfaces little; search Reddit directly or use `"<incumbent> alternative" site:reddit.com`.
-- `site:<help domain> <exact wedge workflow>` finds features the incumbent or a challenger already shipped.
+- `site:<help domain> <exact edge workflow>` finds features the incumbent or a challenger already shipped.
 
 ## Noise
 
