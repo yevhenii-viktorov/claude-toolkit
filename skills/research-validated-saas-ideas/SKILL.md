@@ -1,5 +1,5 @@
 ---
-name: validated-saas-ideas
+name: research-validated-saas-ideas
 description: Find a ranked top 5 of self-serve SaaS ideas in already-validated markets, each winning on one visible wedge over a paying incumbent, buildable in two weeks and priced $3 to $15/mo. Use when the user asks for validated SaaS ideas, asks what SaaS to build next, wants a fallback startup idea, or wants to apply the "better Linktree alternative" playbook. For judging one idea the user already has, use solo-business-research instead.
 ---
 
