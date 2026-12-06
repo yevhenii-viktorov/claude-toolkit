@@ -4,7 +4,7 @@ Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-s
 
 **Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
 
-> **For humans copying this:** Take sections §1 through §6. Skip the preamble, this note, and the closing "working if" line — they're commentary about the doc, not rules for Claude.
+> **For humans copying this:** Take sections §1 through §6. Skip the preamble, this note, and the closing "working if" line — they're commentary about the doc, not rules for Claude. Adapted from [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) (MIT).
 
 ## 1. Think Before Coding
 

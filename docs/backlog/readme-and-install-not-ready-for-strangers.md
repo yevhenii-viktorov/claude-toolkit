@@ -15,10 +15,6 @@ Polish found in the same 2026-12-05 review, before pointing new users at the rep
   installs every skill globally, prepends this repo's personal rules (no em dashes, Makefile preference) to
   `~/.claude/CLAUDE.md`, and replaces `~/.codex/AGENTS.md` with a link. Say so in the README or make it opt-in.
 - Consider dropping `grilling-old` and `grill-me-old` from the public install.
-- `skills/business-research/SKILL.md:3` calls it a "battle-tested 7-prompt playbook"; credit the source if the
-  prompts came from someone else's post.
-- `skills/java-code-style` names a specific upstream project's formatting (lines 3 and 13); decide whether to
-  keep that reference.
 - Some `docs/backlog/` items read as private notes; reword or keep that in mind.
 
 The `/workflow:backlog` command name is tracked separately in `backlog-skill-upstream-command-name.md`.

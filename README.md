@@ -10,12 +10,14 @@ and Codex: behavioral guidelines and skills for building, reviewing, and shippin
 [`CLAUDE.md`](./CLAUDE.md) — copy-paste-ready behavioral rules that reduce common LLM
 coding mistakes (think before coding, simplicity, surgical changes, define done, plan/execute/report, writing style).
 Drop into any project root, or merge into `~/.claude/CLAUDE.md` for global use.
+Adapted from [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) (MIT):
+the Tradeoff line and sections 1 to 3 follow it, sections 4 to 6 are reworked or new.
 
 ### Skills
 
 | Skill | Description | Source |
 |-------|-------------|--------|
-| [brainstorm](./skills/brainstorm) | Transform ambiguous ideas into executable plans through conversational discovery. | original |
+| [brainstorm](./skills/brainstorm) | Transform ambiguous ideas into executable plans through conversational discovery. | based on [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources) `create-plans` and [obra/superpowers](https://github.com/obra/superpowers) `brainstorming` |
 | [grilling](./skills/grilling) | Stress-test a plan, decision, or idea a round of questions at a time. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [grill-me](./skills/grill-me) | Manual shortcut that starts `grilling`. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [grilling-old](./skills/grilling-old) | Earlier version of `grilling` that asks one question at a time. | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -36,10 +38,10 @@ Drop into any project root, or merge into `~/.claude/CLAUDE.md` for global use.
 | [run-plan](./skills/run-plan) | Execute a PLAN.md file (manual). | [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources) |
 | [whats-next](./skills/whats-next) | Write a handoff document for continuing in a fresh session (manual). | [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources), modified |
 | [wrap-up](./skills/wrap-up) | Close out a conversation: finish, capture or drop every loose end (manual). | original |
-| [business-research](./skills/business-research) | Founder-style business research playbook: market, financials, competitors, pitch, GTM. | original |
-| [solo-business-research](./skills/solo-business-research) | Solo-builder product research: worth building, 4-8 week MVP, first paying users. | original |
-| [market-research](./skills/market-research) | Market research, competitive analysis, market sizing, and vendor scans, explained in plain English. | original |
-| [research-validated-saas-ideas](./skills/research-validated-saas-ideas) | Top 5 SaaS ideas in validated markets, each winning on one visible edge, buildable in two weeks. | original |
+| [business-research](./skills/business-research) | Founder-style business research playbook: market, financials, competitors, pitch, GTM. | own, built from public posts whose authors weren\'t recorded |
+| [solo-business-research](./skills/solo-business-research) | Solo-builder product research: worth building, 4-8 week MVP, first paying users. | own, built from public posts whose authors weren\'t recorded |
+| [market-research](./skills/market-research) | Market research, competitive analysis, market sizing, and vendor scans, explained in plain English. | own, built from public posts whose authors weren\'t recorded |
+| [research-validated-saas-ideas](./skills/research-validated-saas-ideas) | Top 5 SaaS ideas in validated markets, each winning on one visible edge, buildable in two weeks. | own, built from public posts whose authors weren\'t recorded |
 | [council](./skills/council) | Two-provider review council, with a prompted single-provider fallback. | [t3dotgg/tstack](https://github.com/t3dotgg/tstack), modified |
 | [council-plus-fable](./skills/council-plus-fable) | Council with Claude Fable as a third member. | based on [t3dotgg/tstack](https://github.com/t3dotgg/tstack) `council` |
 | [sol-loop](./skills/sol-loop) | Review changes with GPT Sol in a loop before filing a PR. | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) |
@@ -56,7 +58,20 @@ Drop into any project root, or merge into `~/.claude/CLAUDE.md` for global use.
 | [debug-like-expert](./skills/debug-like-expert) | Methodical debugging: evidence, hypotheses, verification. | [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources) |
 | [ui-ux-pro-max](./skills/ui-ux-pro-max) | UI/UX design intelligence: styles, palettes, font pairings, stacks. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
 
-Skills from other projects keep their original MIT license in their folder (`LICENSE`).
+Skills from other projects keep their original MIT license in their folder (`LICENSE`), and each of those folders
+has a README that names its source.
+
+## Credits
+
+Most of this repo is other people's work, collected and in places changed:
+
+- [Matt Pocock](https://github.com/mattpocock/skills): 16 skills, including the grilling, writing, handoff and teach ones.
+- [Theo Browne](https://github.com/t3dotgg/tstack): 10 skills: the PR workflow ones, `sol-loop` and `council`.
+- [Lex Christopherson](https://github.com/glittercowboy/taches-cc-resources): `debug-like-expert`, `run-plan`, `whats-next` and the plan format in `brainstorm`.
+- [Jesse Vincent](https://github.com/obra/superpowers): the conversation style in `brainstorm`.
+- [Umputun](https://github.com/umputun/cc-thingz): `backlog`.
+- [Next Level Builder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill): `ui-ux-pro-max`.
+- [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills): the base of `CLAUDE.md`.
 
 ## Installation
 

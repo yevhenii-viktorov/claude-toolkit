@@ -34,6 +34,10 @@ brainstorm/
 └── templates/        # BRIEF, ROADMAP, PLAN scaffolds
 ```
 
-## License
+## Credit
 
-MIT — see repo root [LICENSE](../../LICENSE).
+Based on two MIT-licensed skills: the plan templates and XML task format come from the `create-plans` skill in
+[glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources) by Lex Christopherson
+(its license is in [LICENSE](./LICENSE)), and the conversation style (one question at a time, multiple choice,
+short summaries to confirm) follows the `brainstorming` skill in [obra/superpowers](https://github.com/obra/superpowers)
+by Jesse Vincent. The lens system and the single idea-to-plan pipeline were added here.
