@@ -30,6 +30,7 @@ the Tradeoff line and sections 1 to 3 follow it, sections 4 to 6 are reworked or
 | [teach](./skills/teach) | Teach a skill or concept over several sessions, using the current folder as the workspace (manual). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [to-questionnaire](./skills/to-questionnaire) | Turn a decision you can't answer alone into a questionnaire for someone who can (manual). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [wait-what](./skills/wait-what) | Re-pitch the last message when it didn't land (manual). | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| [wtf](./skills/wtf) | Stop and explain what's going on, with context (manual). | original |
 | [writing-for-agents](./skills/writing-for-agents) | How to write skills, AGENTS.md/CLAUDE.md and other docs agents read. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [writing-fragments](./skills/writing-fragments) | Grilling session that mines raw fragments for a future article (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [writing-beats](./skills/writing-beats) | Shape an article as a journey of beats, one beat at a time (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
