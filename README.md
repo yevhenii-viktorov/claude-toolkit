@@ -43,8 +43,7 @@ the Tradeoff line and sections 1 to 3 follow it, sections 4 to 6 are reworked or
 | [solo-business-research](./skills/solo-business-research) | Solo-builder product research: worth building, 4-8 week MVP, first paying users. | own, built from public posts whose authors weren\'t recorded |
 | [market-research](./skills/market-research) | Market research, competitive analysis, market sizing, and vendor scans, explained in plain English. | own, built from public posts whose authors weren\'t recorded |
 | [research-validated-saas-ideas](./skills/research-validated-saas-ideas) | Top 5 SaaS ideas in validated markets, each winning on one visible edge, buildable in two weeks. | own, built from public posts whose authors weren\'t recorded |
-| [council](./skills/council) | Two-provider review council, with a prompted single-provider fallback. | [t3dotgg/tstack](https://github.com/t3dotgg/tstack), modified |
-| [council-plus-fable](./skills/council-plus-fable) | Council with Claude Fable as a third member. | based on [t3dotgg/tstack](https://github.com/t3dotgg/tstack) `council` |
+| [council](./skills/council) | Review council of user-chosen models (two providers by default), with a prompted single-provider fallback. | [t3dotgg/tstack](https://github.com/t3dotgg/tstack), modified |
 | [sol-loop](./skills/sol-loop) | Review changes with GPT Sol in a loop before filing a PR. | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) |
 | [golang-code-review](./skills/golang-code-review) | Rigorous, idiomatic Go code review for diffs, PRs, and whole packages. | original |
 | [java-code-review](./skills/java-code-review) | Rigorous Java code review for diffs, PRs, and whole packages, with optional house style. | original |
