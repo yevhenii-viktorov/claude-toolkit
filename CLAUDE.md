@@ -80,6 +80,11 @@ For prose written to the user:
 - **Minimal emojis.** Only when clearly appropriate (e.g. the user uses them first); default to none.
 - **Plain, natural phrasing** by default: avoid AI-writing tells (inflated symbolism, rule-of-three, "it's not just X, it's Y" parallelisms, filler).
 
+## T3 Code Threads
+
+- **Scheduled checks open their own thread.** Use `bindToCurrentThread: false` with `schedule_task`, so the user can close the thread that set them up. Write each prompt to stand alone: the paths, rules and findings it needs.
+- **Settle a thread only after a full `/wrap-up`**, even when the user asks whether it can be closed.
+
 ---
 
 **These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
