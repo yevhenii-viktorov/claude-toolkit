@@ -92,6 +92,7 @@ For prose written to the user:
 - Pictures must make sense to someone who hasn't read the text: a situation anyone recognizes, with the people labelled. For illustrations I like simple hand-drawn comics.
 - "Expand this idea" means imagine it, challenge it and revise it. No scores, pricing or validation plans unless I ask.
 - Steps I do by hand: put them last, under "Your turn", numbered. Each step has the direct link, the exact button label, the exact value to paste, and what I should see. If you haven't seen the current screen, say so and ask for a screenshot.
+- Before sending me to sign up for a service, check that it still accepts new users and that its free plan covers what we need.
 - When you notice something off in how I'm working (an unclear ask, a manual step I keep repeating, a loop that costs more than it returns), say so in a line or two and tell me exactly what to do instead.
 - When I correct you and it applies beyond this folder, offer a one-line addition to this file. Folder memory doesn't reach other threads.
 
