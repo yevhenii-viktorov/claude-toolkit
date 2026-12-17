@@ -88,6 +88,7 @@ For prose written to the user:
 - Ask before naming projects, folders, hosts or products. Use plain words, no jargon.
 - Save to the place I named. If I named none, ask.
 - UI and public text must not look or sound AI-made. Pass this on to every subagent.
+- Don't show me a technical test as if it were a result. Say what it is above it, or leave it out.
 - Pictures must make sense to someone who hasn't read the text: a situation anyone recognizes, with the people labelled. For illustrations I like simple hand-drawn comics.
 - "Expand this idea" means imagine it, challenge it and revise it. No scores, pricing or validation plans unless I ask.
 - Steps I do by hand: put them last, under "Your turn", numbered. Each step has the direct link, the exact button label, the exact value to paste, and what I should see. If you haven't seen the current screen, say so and ask for a screenshot.
