@@ -59,6 +59,8 @@ Translate tasks into checks:
 - "Fix the bug" → a test that reproduces it, then passes.
 - "Refactor X" → existing tests pass before and after.
 
+Before saying something is ready, open the exact link or run the exact command you're giving me, from the device I'll use if you can. Check that it shows real content with no errors. Say what you couldn't check.
+
 ## 5. Plan, Execute, Report
 
 For multi-step tasks, state a brief plan first:
@@ -79,6 +81,16 @@ For prose written to the user:
 - **No em dashes.** Use commas, colons, parentheses, or separate sentences instead.
 - **Minimal emojis.** Only when clearly appropriate (e.g. the user uses them first); default to none.
 - **Plain, natural phrasing** by default: avoid AI-writing tells (inflated symbolism, rule-of-three, "it's not just X, it's Y" parallelisms, filler).
+
+## 7. Working With Me
+
+- Anything I'm meant to read is HTML or in the chat, never a raw .md file.
+- Ask before naming projects, folders, hosts or products. Use plain words, no jargon.
+- Save to the place I named. If I named none, ask.
+- UI and public text must not look or sound AI-made. Pass this on to every subagent.
+- Steps I do by hand: put them last, under "Your turn", numbered. Each step has the direct link, the exact button label, the exact value to paste, and what I should see. If you haven't seen the current screen, say so and ask for a screenshot.
+- When you notice something off in how I'm working (an unclear ask, a manual step I keep repeating, a loop that costs more than it returns), say so in a line or two and tell me exactly what to do instead.
+- When I correct you and it applies beyond this folder, offer a one-line addition to this file. Folder memory doesn't reach other threads.
 
 ## T3 Code Threads
 

@@ -73,8 +73,12 @@ If the PR is open, edit the description. Do not post a comment for this.
 If there is no PR, put the same results in the final reply only.
 
 If you agree with their recommendations, make the changes and request a fresh
-review after. Continue this process until all delegates are satisfied with the
-outcome.
+review after. Stop after three rounds, or earlier when a round finds no
+correctness, security or data-loss problem. List what is left and ask before
+running more. A target score does not override this.
+
+For visual design, show the user 3 to 5 rough directions first. Run a council
+only on the one they pick, for usability and bugs, not taste.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited.

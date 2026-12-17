@@ -1,7 +1,7 @@
 # council
 
 Brings in delegates, by default the flagship model of each of two AI providers, to review or give feedback on the
-work, then summarizes their findings, disagreements and scores, and repeats after fixes until all are satisfied. For
+work, then summarizes their findings, disagreements and scores, and repeats after fixes for up to three rounds. For
 code reviews, the scores per round go into the PR description.
 
 ## Choosing members
