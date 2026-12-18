@@ -44,7 +44,7 @@ When your changes create orphans:
 - Remove imports/variables/functions that YOUR changes made unused.
 - Don't remove pre-existing dead code unless asked.
 
-When you spot something off outside the task (a bug, dead code, a nasty hack or gotcha), mention it and offer to add it to the backlog with the `backlog` skill rather than fixing it unasked.
+When you hit something off outside the task (a bug, a hack, a broken tool or script, a wrong doc, odd config or data, anything you had to work around), don't fix it unasked. List it at the end of your final reply under "Needs attention", most serious first, one or two lines each: what's wrong and where, what it affects, the suggested fix. Say if it's a guess. Include what subagents found. Offer to add the items to the backlog with the `backlog` skill. Found nothing: leave the section out. If it risks data loss, security or the current task, tell me right away instead.
 
 The test: every changed line should trace directly to the request.
 
