@@ -32,13 +32,14 @@ If the list is empty, say in one line what you checked, then end with "We are do
 
 ## 3. Propose
 
-Show the user the list, numbered, one entry per item with these fields:
+Show the user the list as tables, one per kind of loose end from step 1, under a bold heading: **Unfinished work**, **Side findings**, **Ideas**, **Open questions**, **Left running**, **This conversation**. Leave out a kind with no items. Number items across all tables, so each number names one item. Every table has these columns:
 
-- what it is, and where it lives (repo, file, branch, PR, process)
-- destination, and why
-- priority: high, medium or low, by what it costs if it is lost or left
-- effort to settle it: minutes, hours or days
-- risk of the closing action, when it is not trivial (a push others will see, deleting something unrecoverable)
+| # | Item | Goes to | Priority |
+|---|---|---|---|
+
+- Item: what it is and where it lives (repo, file, branch, PR, process). Add the effort only when it is more than minutes, and the risk of the closing action when it is not trivial (a push others will see, deleting something unrecoverable).
+- Goes to: the destination. Add why only when it is not obvious, such as the reason for a drop.
+- Priority: high, medium or low, by what it costs if it is lost or left.
 
 Text written before a tool call may reach the user only as a one-line summary, so show the list with a tool that displays text verbatim mid-turn where the session has one (in T3 Code, `send_to_user`); otherwise print it as ordinary output.
 
@@ -77,6 +78,6 @@ Write every captured item for a reader who never saw this conversation: what it 
 
 ## 5. Report
 
-End with a short ledger: each item and where it went (file path, link, "done" or "dropped"). Name anything still open. When nothing is open, the last line is exactly:
+End with the same tables, with a Result column in place of Priority: the file path, link, "done" or "dropped". Name anything still open. When nothing is open, the last line is exactly:
 
 We are done here.
