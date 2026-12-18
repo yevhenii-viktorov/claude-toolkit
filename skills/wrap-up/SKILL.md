@@ -34,12 +34,14 @@ If the list is empty, say in one line what you checked, then end with "We are do
 
 Show the user the list as tables, one per kind of loose end from step 1, under a bold heading: **Unfinished work**, **Side findings**, **Ideas**, **Open questions**, **Left running**, **This conversation**. Leave out a kind with no items. Number items across all tables, so each number names one item. Every table has these columns:
 
-| # | Item | Goes to | Priority |
+| # | Item | Goes to | If skipped |
 |---|---|---|---|
 
 - Item: what it is and where it lives (repo, file, branch, PR, process). Add the effort only when it is more than minutes, and the risk of the closing action when it is not trivial (a push others will see, deleting something unrecoverable).
 - Goes to: the destination. Add why only when it is not obvious, such as the reason for a drop.
-- Priority: high, medium or low, by what it costs if it is lost or left.
+- If skipped: a few plain words on what happens if the user ignores it ("other machines never get the rule", "nothing breaks").
+
+Give each item a priority for your own use: high, medium or low, by what it costs if it is lost or left. Sort each table by it, highest first, and carry it into whatever you capture (backlog item, note, handoff), so a later agent can triage. Keep the word out of the tables: the If skipped column is how the user sees it.
 
 Text written before a tool call may reach the user only as a one-line summary, so show the list with a tool that displays text verbatim mid-turn where the session has one (in T3 Code, `send_to_user`); otherwise print it as ordinary output.
 
@@ -78,6 +80,6 @@ Write every captured item for a reader who never saw this conversation: what it 
 
 ## 5. Report
 
-End with the same tables, with a Result column in place of Priority: the file path, link, "done" or "dropped". Name anything still open. When nothing is open, the last line is exactly:
+End with the same tables, with a Result column in place of If skipped: the file path, link, "done" or "dropped". Name anything still open. When nothing is open, the last line is exactly:
 
 We are done here.
