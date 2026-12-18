@@ -36,7 +36,6 @@ the Tradeoff line and sections 1 to 3 follow it, sections 4 to 6 are reworked or
 | [writing-beats](./skills/writing-beats) | Shape an article as a journey of beats, one beat at a time (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [writing-shape](./skills/writing-shape) | Shape raw material into an article paragraph by paragraph (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [backlog](./skills/backlog) | Keep a repo's deferred work in `docs/backlog/`, one file per item. | [umputun/cc-thingz](https://github.com/umputun/cc-thingz) |
-| [run-plan](./skills/run-plan) | Execute a PLAN.md file (manual). | [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources) |
 | [whats-next](./skills/whats-next) | Write a handoff document for continuing in a fresh session (manual). | [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources), modified |
 | [wrap-up](./skills/wrap-up) | Close out a conversation: finish, capture or drop every loose end (manual). | original |
 | [business-research](./skills/business-research) | Founder-style business research playbook: market, financials, competitors, pitch, GTM. | own, built from public posts whose authors weren\'t recorded |
@@ -67,7 +66,7 @@ Most of this repo is other people's work, collected and in places changed:
 
 - [Matt Pocock](https://github.com/mattpocock/skills): 16 skills, including the grilling, writing, handoff and teach ones.
 - [Theo Browne](https://github.com/t3dotgg/tstack): 10 skills: the PR workflow ones, `sol-loop` and `council`.
-- [Lex Christopherson](https://github.com/glittercowboy/taches-cc-resources): `debug-like-expert`, `run-plan`, `whats-next` and the plan format in `brainstorm`.
+- [Lex Christopherson](https://github.com/glittercowboy/taches-cc-resources): `debug-like-expert`, `whats-next` and the plan format in `brainstorm`.
 - [Jesse Vincent](https://github.com/obra/superpowers): the conversation style in `brainstorm`.
 - [Umputun](https://github.com/umputun/cc-thingz): `backlog`.
 - [Next Level Builder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill): `ui-ux-pro-max`.

@@ -303,7 +303,7 @@ Lenses applied: [list]
 Session: [Q] questions, [V] validation checkpoints
 
 **Next steps:**
-1. Execute Phase 1: /run-plan .planning/phases/01-name/01-01-PLAN.md
+1. Execute Phase 1: ask me to implement .planning/phases/01-name/01-01-PLAN.md
 2. Review plans: /brainstorm review
 3. Adjust scope: /brainstorm (select 'revisit')"
 </stage>

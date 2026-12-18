@@ -169,7 +169,7 @@ Update session state with task breakdown.
 "Plan generated:
 - [list files created/updated]
 
-To execute: run /run-plan [path to first plan]
+To execute: ask me to implement [path to first plan]
 To review: run /brainstorm review"
 </stage>
 
