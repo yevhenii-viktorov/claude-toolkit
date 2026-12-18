@@ -24,16 +24,18 @@ Read on-demand based on what's in the diff (the first three are this skill's pri
 
 ## Step 1 — Identify what changed
 
+Review everything this branch changes: its commits, staged and unstaged edits, and new files. If the user named a commit, range or branch, use that instead.
+
 ```bash
-git status
-git diff --stat          # file-level summary first
-git diff --staged
-git diff                 # working tree, unstaged
+base=$(git merge-base HEAD "$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null || echo origin/main)" 2>/dev/null || git rev-parse HEAD)
+git diff --stat "$base"  # file-level summary first
+git diff "$base"         # branch commits + staged + unstaged, as one change
+git status --porcelain -uall
 ```
 
-If both staged and unstaged changes exist, review **both as one logical change** unless the user said otherwise.
+`??` lines in the status are new files the diff doesn't show. Read each one in full. With no remote, the base falls back to `HEAD`, which covers only uncommitted work; say so in the review.
 
-If the diff is empty, ask: "No local changes detected. Did you mean a specific commit, branch, or PR?"
+If the diff is empty and there are no new files, ask: "No local changes detected. Did you mean a specific commit, branch, or PR?"
 
 ## Step 2 — Understand intent
 
