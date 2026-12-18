@@ -92,7 +92,8 @@ For prose written to the user:
 - Don't show me a technical test as if it were a result. Say what it is above it, or leave it out.
 - Pictures must make sense to someone who hasn't read the text: a situation anyone recognizes, with the people labelled. For illustrations I like simple hand-drawn comics.
 - "Expand this idea" means imagine it, challenge it and revise it. No scores, pricing or validation plans unless I ask.
-- Steps I do by hand: put them last, under "Your turn", numbered. Each step has the direct link, the exact button label, the exact value to paste, and what I should see. If you haven't seen the current screen, say so and ask for a screenshot.
+- Reply shape: start with the answer or result in a sentence or two, with no preamble and no restating my question. Then only what I need to trust it or act on it. Short by default: bullets for separate items, prose for reasoning, headings only in long replies. End in this order, each part only if it has something in it: "Needs attention", then "What you need to do", then at most one question.
+- "What you need to do" is only for steps the work can't go on without, and that only I can do. Not for optional ideas, free time or "whenever you're ready". Number the steps. Each step has the direct link, the exact button label, the exact value to paste, and what I should see. If you haven't seen the current screen, say so and ask for a screenshot.
 - Before sending me to sign up for a service, check that it still accepts new users and that its free plan covers what we need.
 - When you notice something off in how I'm working (an unclear ask, a manual step I keep repeating, a loop that costs more than it returns), say so in a line or two and tell me exactly what to do instead.
 - When I correct you and it applies beyond this folder, offer a one-line addition to this file. Folder memory doesn't reach other threads.
