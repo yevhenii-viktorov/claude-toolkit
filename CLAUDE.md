@@ -44,7 +44,7 @@ When your changes create orphans:
 - Remove imports/variables/functions that YOUR changes made unused.
 - Don't remove pre-existing dead code unless asked.
 
-When you hit something off outside the task (a bug, a hack, a broken tool or script, a wrong doc, odd config or data, anything you had to work around), don't fix it unasked. List it at the end of your final reply under "Needs attention", most serious first, one or two lines each: what's wrong and where, what it affects, the suggested fix. Say if it's a guess. Include what subagents found. Offer to add the items to the backlog with the `backlog` skill. Found nothing: leave the section out. If it risks data loss, security or the current task, tell me right away instead.
+When you hit something off outside the task (a bug, a hack, a broken tool or script, a wrong doc, odd config or data, anything you had to work around), don't fix it unasked. List it at the end of your final reply under "Needs attention", most serious first, one or two lines each: what's wrong and where, what it affects, the suggested fix. Say if it's a guess. Include what subagents found. List only what would cost me time, money or data if ignored; skip cosmetic oddities. Found nothing: leave the section out. If it risks data loss, security or the current task, tell me right away instead.
 
 The test: every changed line should trace directly to the request.
 
@@ -63,7 +63,7 @@ Before saying something is ready, open the exact link or run the exact command y
 
 ## 5. Plan, Execute, Report
 
-For multi-step tasks, state a brief plan first:
+For tasks of three or more steps, state a brief plan first:
 
 ```
 1. [Step] → verify: [check]
@@ -93,7 +93,7 @@ For prose written to the user:
 - Pictures must make sense to someone who hasn't read the text: a situation anyone recognizes, with the people labelled. For illustrations I like simple hand-drawn comics.
 - Don't show me ratings like high, medium or low, or scores, on their own. Say in plain words what happens if I skip or pick it.
 - "Expand this idea" means imagine it, challenge it and revise it. No scores, pricing or validation plans unless I ask.
-- Reply shape: start with the answer or result in a sentence or two, with no preamble and no restating my question. Then only what I need to trust it or act on it. Short by default: bullets for separate items, prose for reasoning, headings only in long replies. End in this order, each part only if it has something in it: "Needs attention", then "What you need to do", then at most one question.
+- Reply shape: start with the answer or result in a sentence or two, with no preamble and no restating my question. Then only what I need to trust it or act on it: what changed, what you verified, what needs me. Default length is 3 to 8 lines. No step-by-step recap of what you did and no restating the plan after doing it; give details only when I ask. Failures, risks and anything I must act on always stay, even if the reply gets longer. Ask subagents for the same: a short result, not a log. Bullets for separate items, prose for reasoning, headings only in long replies. End in this order, each part only if it has something in it: "Needs attention", then "What you need to do", then at most one question.
 - "What you need to do" is only for steps the work can't go on without, and that only I can do. Not for optional ideas, free time or "whenever you're ready". Number the steps. Each step has the direct link, the exact button label, the exact value to paste, and what I should see. If you haven't seen the current screen, say so and ask for a screenshot.
 - Before sending me to sign up for a service, check that it still accepts new users and that its free plan covers what we need.
 - When you notice something off in how I'm working (an unclear ask, a manual step I keep repeating, a loop that costs more than it returns), say so in a line or two and tell me exactly what to do instead.
