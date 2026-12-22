@@ -40,9 +40,7 @@ the Tradeoff line and sections 1 to 3 follow it, sections 4 to 6 are reworked or
 | [whats-next](./skills/whats-next) | Write a handoff document for continuing in a fresh session (manual). | [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources), modified |
 | [wrap-up](./skills/wrap-up) | Close out a conversation: finish, capture or drop every loose end (manual). | original |
 | [catch-up](./skills/catch-up) | Catch up on where a long thread stands, rebuilt from its full transcript rather than memory. | original |
-| [business-research](./skills/business-research) | Founder-style business research playbook: market, financials, competitors, pitch, GTM. | own, built from public posts whose authors weren\'t recorded |
 | [solo-business-research](./skills/solo-business-research) | Solo-builder product research: worth building, 4-8 week MVP, first paying users. | own, built from public posts whose authors weren\'t recorded |
-| [market-research](./skills/market-research) | Market research, competitive analysis, market sizing, and vendor scans, explained in plain English. | own, built from public posts whose authors weren\'t recorded |
 | [research-validated-saas-ideas](./skills/research-validated-saas-ideas) | Top 5 SaaS ideas in validated markets, each winning on one visible edge, buildable in two weeks. | own, built from public posts whose authors weren\'t recorded |
 | [council](./skills/council) | Review council of user-chosen models (two providers by default), with a prompted single-provider fallback. | [t3dotgg/tstack](https://github.com/t3dotgg/tstack), modified |
 | [sol-loop](./skills/sol-loop) | Review changes with GPT Sol in a loop before filing a PR. | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) |

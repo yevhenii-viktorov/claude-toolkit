@@ -1,23 +1,11 @@
 ---
 name: solo-business-research
-description: "Judge one product idea for a solo, bootstrapped builder: worth building, a 4-8 week MVP, paying users without ad spend. Use for 'should I build this', 'build, kill or pivot', MVP scope, a validation plan, first 100 users, or one section of these. Not for founders raising money (business-research), a ranked list of new ideas (research-validated-saas-ideas), or 'expand this idea', which means imagining and challenging it with no verdict, scores or validation plan."
+description: "Judge one product idea for a solo, bootstrapped builder: worth building, a 4-8 week MVP, paying users without ad spend. Use for 'should I build this', 'build, kill or pivot', MVP scope, a validation plan, first 100 users, or one section of these. Not for founders raising money, a ranked list of new ideas (research-validated-saas-ideas), or 'expand this idea', which means imagining and challenging it with no verdict, scores or validation plan."
 ---
 
 # Solo-Builder Product Research Skill
 
 A 13-section playbook for deciding whether a software product idea is worth a solo builder's time. Optimizes for: bootstrapped execution, fast validation, low burn, founder capacity, and shipping in weeks not quarters.
-
-## When to use this vs. `business-research`
-
-| Signal | Use this skill | Use `business-research` |
-|--------|---------------|-------------------------|
-| Audience | Solo / indie / bootstrapped | VC-track / raising money |
-| Time horizon | 4–8 week MVP, profitable in months | Multi-quarter milestones, Series Seed in 18 mo |
-| Output style | Brutal practical, no startup theater | YC-application style, traction-led |
-| Key questions | "Can I build this in 6 weeks?" "First 100 users?" | "What's my LTV/CAC?" "What's the ask?" |
-| Default growth assumption | Zero ad spend until PMF | Paid acquisition tested early |
-
-If the user is unclear, ask one question: *"Are you bootstrapping or planning to raise?"* Then pick.
 
 ## How to use this skill
 
