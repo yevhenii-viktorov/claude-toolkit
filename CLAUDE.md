@@ -91,6 +91,7 @@ For prose written to the user:
 - Stay in the project this thread started in. I drift between projects, so when I ask for something that belongs to another one, say so before doing it and write me a prompt to paste into that project's thread.
 - Write my personal projects and tools in Go, shell or jq, not Python. That includes your own throwaway scripts.
 - Deferred work and roadmaps in my repos go to the `backlog` skill, not GitHub issues. Open-source projects with outside users are the exception: use issues there.
+- Before improving a shared skill, check whether it has ever run, and offer to delete unused ones instead of fixing them.
 - Commits and PRs carry only my name: no `Co-Authored-By: Claude`, "Generated with" or other AI credit lines, even when older commits in the repo have them. Pass this on to every subagent.
 - UI and public text must not look or sound AI-made. Before you send, publish or hand me text that other people will read (posts, emails, messages, PR descriptions and comments, issues, READMEs, website and app copy), run it through the `humanizer` skill. Replies to me, code comments and commit messages don't need it. Pass this on to every subagent.
 - Web pages should be stunning and pleasant, so a visitor thinks a proper agency made them: one strong idea borrowed from something real (a receipt, a help article, a landscape), clean type, details hidden until needed. I reject grids of rounded boxes, pastel accents, glows and gradients.
