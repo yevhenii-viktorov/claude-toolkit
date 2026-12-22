@@ -31,6 +31,7 @@ the Tradeoff line and sections 1 to 3 follow it, sections 4 to 6 are reworked or
 | [to-questionnaire](./skills/to-questionnaire) | Turn a decision you can't answer alone into a questionnaire for someone who can (manual). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [wait-what](./skills/wait-what) | Re-pitch the last message when it didn't land (manual). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [wtf](./skills/wtf) | Stop and explain what's going on, with context (manual). | original |
+| [humanizer](./skills/humanizer) | Make AI-sounding text read like a person wrote it; posts in your name follow your own voice. | [phuryn/product-engineering](https://github.com/phuryn/product-engineering) `work-humanizer`, modified |
 | [writing-for-agents](./skills/writing-for-agents) | How to write skills, AGENTS.md/CLAUDE.md and other docs agents read. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [writing-fragments](./skills/writing-fragments) | Grilling session that mines raw fragments for a future article (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [writing-beats](./skills/writing-beats) | Shape an article as a journey of beats, one beat at a time (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -71,6 +72,7 @@ Most of this repo is other people's work, collected and in places changed:
 - [Jesse Vincent](https://github.com/obra/superpowers): the conversation style in `brainstorm`.
 - [Umputun](https://github.com/umputun/cc-thingz): `backlog`.
 - [Next Level Builder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill): `ui-ux-pro-max`.
+- [Paweł Huryn](https://github.com/phuryn/product-engineering): the base of `humanizer`.
 - [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills): the base of `CLAUDE.md`.
 
 ## Installation
