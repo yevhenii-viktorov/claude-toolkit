@@ -1,6 +1,6 @@
 ---
 name: wrap-up
-description: Close out the current conversation: find every loose end, then finish, capture or drop each one.
+description: "Close out the current conversation: find every loose end, then finish, capture or drop each one."
 argument-hint: "Anything that must be captured?"
 disable-model-invocation: true
 ---
@@ -51,7 +51,8 @@ Text written before a tool call may reach the user only as a one-line summary, s
 | backlog | real repo work that is not happening now | `backlog` skill, once per repo; needs the Git repo the item belongs to |
 | note | an idea, plan or research result worth keeping outside a repo | `obsidian-idea` skill, one note per idea |
 | handoff | unfinished work whose context would be lost, to continue in a fresh session the user starts | `handoff` skill |
-| memory | a correction to how you work, a stated preference, or a non-obvious fact future sessions need; nothing that only mattered here or that the repo or CLAUDE.md already records | the host's memory system, under its own rules; a host without one has no memory destination |
+| rule | a correction to how you work or a stated preference that applies beyond this folder; nothing the user's CLAUDE.md already says | propose the exact line for the user's global `CLAUDE.md` (the file every session loads, or the file it imports); once approved, add it, then commit and push if that file lives in a repo |
+| memory | a non-obvious fact about this folder's own project that future sessions here need, only when the folder is a real project and not a scratch or one-off folder; nothing that only mattered here or that the repo or CLAUDE.md already records | the host's memory system, under its own rules; a host without one has no memory destination |
 | drop | not worth keeping | nothing; the reason goes on the line |
 
 Use any other capture skill or tool this session lists when it fits better than the table, such as an issue tracker or a todo list. When a destination's skill or tool is missing from the session, say so and pick another.
@@ -73,8 +74,9 @@ Carry out only approved items, in this order:
 1. **do now**: commits and pushes first, so the index is clean when `backlog` stages its own files. Approving the line is the permission, including for a push or anything else other people will see. When one fails, stop that item, report the failure, and ask again where it goes: fixing it is new work.
 2. **backlog**: one `backlog` invocation per repo with all of that repo's items; it owns the item format, branch check, dedupe and commit offer.
 3. **note**
-4. **memory**
-5. **handoff** last, so the document reflects how everything else ended.
+4. **rule**
+5. **memory**
+6. **handoff** last, so the document reflects how everything else ended.
 
 Write every captured item for a reader who never saw this conversation: what it is, where it lives, why it was left, and what would settle it.
 
