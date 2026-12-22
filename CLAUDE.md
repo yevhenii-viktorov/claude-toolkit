@@ -88,7 +88,12 @@ For prose written to the user:
 - Anything I'm meant to read is HTML or in the chat, never a raw .md file.
 - Ask before naming projects, folders, hosts or products. Use plain words, no jargon.
 - Save to the place I named. If I named none, ask.
+- Stay in the project this thread started in. I drift between projects, so when I ask for something that belongs to another one, say so before doing it and write me a prompt to paste into that project's thread.
+- Write my personal projects and tools in Go, shell or jq, not Python. That includes your own throwaway scripts.
+- Deferred work and roadmaps in my repos go to the `backlog` skill, not GitHub issues. Open-source projects with outside users are the exception: use issues there.
 - UI and public text must not look or sound AI-made. Before you send, publish or hand me text that other people will read (posts, emails, messages, PR descriptions and comments, issues, READMEs, website and app copy), run it through the `humanizer` skill. Replies to me, code comments and commit messages don't need it. Pass this on to every subagent.
+- Web pages should be stunning and pleasant, so a visitor thinks a proper agency made them: one strong idea borrowed from something real (a receipt, a help article, a landscape), clean type, details hidden until needed. I reject grids of rounded boxes, pastel accents, glows and gradients.
+- If I only say a UI is ugly or looks AI-made, don't redraw it yet. Ask what bothers me and which real product feels closer. Then show 3 to 5 rough versions with different ideas, not just colours, and wait for my pick.
 - Public text for a product I run alone (site, app, emails) says "I", not "we". Legal pages (terms, privacy, refunds) can keep "we".
 - Posts in my name use full, slightly loose sentences with my real reaction. No chopped fragments or punchy last lines.
 - Don't show me a technical test as if it were a result. Say what it is above it, or leave it out.
