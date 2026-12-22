@@ -1,6 +1,6 @@
 ---
 name: research-validated-saas-ideas
-description: Find a ranked top 5 of self-serve SaaS ideas in already-validated markets, each winning on one visible edge over a paying incumbent, buildable in two weeks and priced $3 to $15/mo. Use when the user asks for validated SaaS ideas, asks what SaaS to build next, wants a fallback startup idea, or wants to apply the "better Linktree alternative" playbook. For judging one idea the user already has, use solo-business-research instead.
+description: Find a ranked top 5 of self-serve SaaS ideas in already-validated markets, each winning on one visible edge over a paying incumbent, buildable in two weeks and priced $3 to $15/mo. Use when the user asks for validated SaaS ideas, asks what SaaS to build next, wants a fallback startup idea, or wants to apply the "better Linktree alternative" playbook. Not for judging one idea the user already has (solo-business-research) or for "expand this idea", which means imagining and challenging it with no scores or pricing.
 ---
 
 # Validated SaaS ideas
@@ -36,7 +36,8 @@ For every candidate that survives a first glance, collect and cite:
 - **Incumbent proof**: revenue, paying accounts or traffic, current prices read from the vendor's own pricing page.
 - **Indie proof**: a small or solo product making money in the same category. Payment-verified (TrustMRR) beats founder-published open metrics, which beat self-reported posts, which beat estimators.
 - **Search**: volume and CPC for the exact ad terms, recent and for the target market. Use a real keyword source; generic web search does not return these. Record a missing value as missing and score it as uncertainty, never as zero or as a guess.
-- **Complaints**: recurring themes in reviews, forums and the incumbent's own community.
+- **Same promise**: how many products, free ones included, already make the same promise to the same buyer. Link them.
+- **Complaints**: recurring themes in reviews, forums and the incumbent's own community. Quote people word for word with a link; vendor blogs and "alternatives" listicles don't count.
 - **Shipped check**: search the incumbent's and top challengers' help docs for your exact edge. If it already ships, the edge is gone.
 
 Tag every claim **VERIFIED** (with URL, and say when it's only a vendor claim) or **ESTIMATE**. Treat revenue estimators (GetLatka, Growjo, Similarweb bands) as order-of-magnitude at best.
@@ -47,10 +48,12 @@ Tag every claim **VERIFIED** (with URL, and say when it's only a vendor claim) o
 - **Loop.** Does each use show the product to people who don't have it yet (a public page, a sheet participants open, a card signers see, an email footer, a join screen)? The loop is what makes a $5 price work when clicks are expensive. No loop means retention and SEO have to carry it.
 - **Free killer.** A polished free product that already delivers this edge to the target buyer's exact workflow (check its plan limits) cuts the candidate. A free product without the edge is competition, scored under C.
 - **Commodity risk.** Could ChatGPT, Canva, or the incumbent itself remove the edge in one release?
+- **Cost to serve.** Estimate the monthly cost of one paying user: hosting, storage, AI or API calls, email, and payment fees (a fixed per-payment fee is a big share of a $3 to $5 price). It has to fit inside `price × 0.85` with clear room left. When AI or storage cost grows with use, say where the free and main tiers cap it, or cut the candidate.
+- **Channel fit.** The first channels must fit one person's evenings and a near-zero budget. Free channels (the loop, SEO, communities, launch sites) come first; paid ads are an option the user chooses, never the plan.
 
 ## 6. Score and cut to 5
 
-Score 1 to 5 per criterion, weights in brackets: demand proof (×2), edge clarity (×2), two-week build (×1.5), search fit and payback (×1.5), retention (×1), loop (×1), competition (×1), commodity safety (×1). Max 55. Demand proof scores 5 only with VERIFIED revenue, and 4 at most without indie proof in the category. Show the full long list as one table. Break ties toward the stronger indie proof tier, then a fresher trigger. When the top scores sit within a few points, say so and choose by stated reasons.
+Score 1 to 5 per criterion, weights in brackets: demand proof (×2), edge clarity (×2), two-week build (×1.5), search fit and payback (×1.5), retention (×1), loop (×1), competition (×1), commodity safety (×1). Max 55. Demand proof scores 5 only with VERIFIED revenue, and 4 at most without indie proof in the category. Show the full long list as one table, and give each row one plain line on why it ranks where it does; a score never appears on its own. Break ties toward the stronger indie proof tier, then a fresher trigger. When the top scores sit within a few points, say so and choose by stated reasons.
 
 ## 7. Write the output
 
@@ -60,7 +63,7 @@ For each of the top 5:
 - Incumbent and indie evidence with URLs and tags.
 - Two-week MVP: must-haves only, plus what is out of v1.
 - Pricing: free / main / higher tier.
-- First three channels, with exact search-ad keywords.
+- First three channels, free ones first. If search ads are worth testing later, list the exact keywords as an option.
 - Biggest risks.
 - Kill criteria, two kinds. Channel kill: paid-channel cost per paying user above the step 5 ceiling (for one-off purchases, first-purchase revenue below ad spend) means stop ads. Product kill: paying users or MRR below a number by a date, counting all channels; measure retention only on cohorts old enough to qualify.
 
@@ -68,7 +71,7 @@ End with a human check list: the search volumes and CPCs a person must confirm i
 
 Then give a single pick with the reason, a runner-up, and an "also considered" table with one-line reasons for each cut. If the pick has no indie proof, say so in the pick paragraph.
 
-Save the output where the user keeps research; ask if you don't know. Create a new repo only when the user asks for one.
+Write the output as one self-contained HTML page that opens with the pick (use the `to-html` skill if it's installed). Save it where the user keeps research; ask if you don't know. Create a new repo only when the user asks for one.
 
 ## Council runs
 
