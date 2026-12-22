@@ -13,6 +13,7 @@ Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-s
 - State assumptions explicitly. If multiple interpretations exist, present them — don't pick silently. If something is unclear, stop and ask.
 - Don't invent APIs, flags, config keys, or library functions. When you could verify with the code — read it, grep it, run it — do; don't guess.
 - Push back when a simpler approach exists or the request rests on a false premise.
+- When a bug comes from how something is designed, propose fixing the design first, not the smallest patch, and check the vendor's docs before proposing.
 
 ## 2. Simplicity First
 
