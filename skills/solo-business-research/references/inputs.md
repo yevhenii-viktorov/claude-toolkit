@@ -1,6 +1,6 @@
 # Inputs to Gather Before Running
 
-The skill needs ~15 inputs to produce a full pass. If the user hasn't given them, ask in **one batched question** — don't trickle.
+The skill needs ~15 inputs to produce a full pass. Most of them research can answer: find those yourself first. Ask, in **one batched question**, only for what only the user knows (marked below). Don't trickle.
 
 ## Required for full pass
 
@@ -16,15 +16,15 @@ pricing_hypothesis: ""        # First guess at price point. OK to be uncertain.
 
 solo_builder_constraints:
   founder_count: 1            # Or 2 if co-founder
-  engineering_capacity_per_week: ""  # Hours/week. Critical for MVP scope.
-  budget_per_month: ""        # $/mo for tools, hosting, ads, etc.
+  engineering_capacity_per_week: ""  # Hours/week. Critical for MVP scope. ASK
+  budget_per_month: ""        # $/mo for tools, hosting, ads, etc. ASK
   preferred_stack: ""         # Optional. Affects build complexity estimates.
   launch_deadline: ""         # Optional. Affects scope ruthlessness.
 
-competitors:                  # 3-5 names. If user can't name any, search.
+competitors:                  # 3-5 names. Find them yourself; use the user's if given.
   - ""
 
-existing_assets:
+existing_assets:             # ASK all four
   audience: ""                # Twitter following, newsletter, etc.? Or "none"
   domain: ""                  # Bought a domain? Built a landing page?
   waitlist: ""                # Number on waitlist, or "none"
@@ -33,18 +33,17 @@ existing_assets:
 
 ## How to ask for them
 
-If 5+ are missing, send one batched question. Format suggestion:
+Ask only for what's still missing after your research, in one message. Format suggestion:
 
-> Quick — to run the full pass I need a few inputs. Paste back filling in what you have (skip what you don't):
+> To run the full pass I need a few things only you know. Skip any you don't have:
 >
-> 1. **Product**: name + 2-sentence pitch
-> 2. **Target user**: who specifically?
-> 3. **Pricing hypothesis**: first-guess price point
-> 4. **Founder constraints**: hours/week available, monthly budget, target launch date
-> 5. **Competitors**: 3-5 names you'd compare yourself to
-> 6. **Existing assets**: audience size, waitlist, any prototype?
+> 1. **Your time and money**: hours a week for this, monthly budget, any launch date
+> 2. **What you already have**: audience size, waitlist, domain, prototype
+> 3. **Anything I got wrong**: who it's for and what it does, as I understood it: [one line]
 >
-> If you'd rather just describe it freeform, that works too.
+> A freeform answer works too.
+
+Ask for the product pitch or target user only when the conversation gives no clue; ask for a price only if the user has one in mind, since section 5 can propose three.
 
 ## When to skip the batched ask
 

@@ -2,15 +2,16 @@
 
 These rules apply to every section of every output. They're what make this skill different from a generic LLM critique.
 
-## The 5-tag epistemic discipline
+## The 6-tag epistemic discipline
 
-Every claim falls into one of five tags. Use them inline.
+Every claim falls into one of six tags. Use them inline.
 
 | Tag | When to use | Format |
 |-----|-------------|--------|
 | **VERIFIED FACT** | Sourced URL, user's own data, or directly observable | `[FACT: source]` or footnote |
 | **ESTIMATE** | Your reasoned guess with reasoning shown | `[ESTIMATE: reasoning in 1 line]` |
-| **ASSUMPTION** | Input the user provided that may not be true | `[ASSUMPTION: from user input]` |
+| **ASSUMPTION** | A claim about users or the market that came from the user or a default and hasn't been checked | `[ASSUMPTION: from user input]` |
+| **DECISION** | A choice the user made (price, stack, scope, who to serve). Not checked as a fact; its consequences are | `[DECISION: user]` |
 | **RISK** | What could go wrong if a claim is incorrect | `[RISK: what breaks if wrong]` |
 | **VALIDATION** | How the user could verify in <1 week | `[VALIDATE: specific method]` |
 
@@ -60,7 +61,7 @@ If a recommendation requires:
 
 ## Table formatting
 
-The user asked for table-heavy output. Use markdown tables for:
+The user asked for table-heavy output. Use tables for:
 - Any comparison (3+ items being compared)
 - Any structured data (rows × columns)
 - Any rating system (FATAL/SERIOUS/MINOR)
@@ -90,6 +91,8 @@ For features: **MUST HAVE / LATER / NEVER** — same.
 
 Don't introduce new rating systems within sections; consistency lets the user scan fast.
 
+Never show a rating, a confidence level or a score on its own: put one plain sentence next to it saying what happens if the user ignores it or acts on it ("FATAL: at $4/mo, card fees and hosting leave nothing per user").
+
 ## What to do when the user disagrees
 
 If the user pushes back on a verdict (especially in section 4 or 13):
@@ -111,6 +114,8 @@ When citing sources, prefer in this order:
 5. Crunchbase, LinkedIn, SimilarWeb (for competitor signals)
 6. App store reviews, Reddit, G2/Capterra (for user complaints)
 7. Vendor marketing pages (use only with caveats — biased)
+
+**Complaint quotes** are copied word for word, with a link to where the person said it. Quotes from vendor blogs, "best X alternatives" listicles and competitors' comparison pages don't count as user evidence.
 
 Don't cite "studies show" or "industry experts say" without a link.
 

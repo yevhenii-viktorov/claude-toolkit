@@ -1,6 +1,6 @@
 ---
 name: solo-business-research
-description: Run a 13-section solo-builder / indie-hacker product research pass that decides whether an idea is worth building, can ship as a 4-8 week MVP, and can reach paying users without ad spend. Use this skill when the user describes themselves as a solo founder, indie hacker, bootstrapper, or small bootstrapped team — or when they say things like "should I build this", "can I ship this in 8 weeks", "MVP scope", "validate before building", "no VC funding", "kill / pivot / build", "validation plan", "first 100 users", or ask for a brutal practical critique of a product idea. This skill is explicitly NOT for VC-track founders raising money — for that, use the `business-research` skill instead. Trigger this skill even when the user only asks for one section (e.g. just MVP scope, just risk register, just validation plan).
+description: "Judge one product idea for a solo, bootstrapped builder: worth building, a 4-8 week MVP, paying users without ad spend. Use for 'should I build this', 'build, kill or pivot', MVP scope, a validation plan, first 100 users, or one section of these. Not for founders raising money (business-research), a ranked list of new ideas (research-validated-saas-ideas), or 'expand this idea', which means imagining and challenging it with no verdict, scores or validation plan."
 ---
 
 # Solo-Builder Product Research Skill
@@ -23,9 +23,9 @@ If the user is unclear, ask one question: *"Are you bootstrapping or planning to
 
 1. **Read `references/playbook.md` for the full 13 sections.** The summaries below are pointers, not the spec.
 2. **Read `references/standards.md` for cross-cutting output rules** — banned buzzwords, evidence tags, table formatting, kill thresholds.
-3. **Gather inputs first.** The playbook needs ~15 fields (product name, target users, competitors, founder constraints, etc.). The full list is in `references/inputs.md`. If the user hasn't given them, ask in **one batched question** — never trickle.
+3. **Research first, then ask only what only the user knows.** Competitors, prices, complaints and market facts are yours to find. The user is asked, in one batched question, only for what no search can answer: their hours, budget, audience, what they've already built. Details in `references/inputs.md`.
 4. **Decide scope before running.**
-   - User said "run the full pass" or similar → run all 13 sections, save each as a separate file in `Research/`.
+   - User said "run the full pass" or similar → run all 13 sections into one page (see "Output format defaults").
    - User asked for one section ("just the MVP scope", "what's my risk register?") → run only that section, output inline unless long.
    - User is mid-build and wants validation only → run sections 11, 12, 13 (Risk / Validation / Recommendation).
 5. **Be brutal but practical.** This skill exists because most idea critiques are either too soft (sycophantic LLM) or too theatrical (fake VC meanness). Be the third thing: a friend who has shipped 5 SaaS products and tells you the truth.
@@ -54,22 +54,22 @@ When running the full pass, output sections in this order — earlier sections f
 
 These are what separate this skill from a generic AI response. Full detail in `references/standards.md`. Highlights:
 
-- **Tag every claim**: VERIFIED FACT / ESTIMATE / ASSUMPTION / RISK / VALIDATION-METHOD. The user explicitly asked for this — it's the core epistemic discipline of the skill.
+- **Tag every claim**: VERIFIED FACT / ESTIMATE / ASSUMPTION / DECISION / RISK / VALIDATION-METHOD. The user explicitly asked for this — it's the core epistemic discipline of the skill.
 - **No VC theater**: No "disrupt", no "10x", no "billion-dollar TAM" framing. The audience is solo builders deciding what to build next month.
-- **Tables over prose**: The user specified table-heavy output. Default to markdown tables for any comparative or structured info.
+- **Tables over prose**: The user specified table-heavy output. Default to tables for any comparative or structured info.
 - **Solo-builder constraints are first-class**: Every recommendation has to pass the "can one person actually do this with limited weekly hours and ~$X/month budget" filter.
 - **Kill criteria stated upfront**: Don't hedge. If the idea fails the brutal critique, say so. If a channel is a waste at this stage, say WASTE. If a feature shouldn't be built, say NEVER.
 
 ## Output format defaults
 
-- **Full pass**: Each section saved as a separate `.md` file in a `Research/` folder. Plus a `00-summary.md` with the verdict from section 13 at the top.
-- **Single section**: Inline in chat unless > ~80 lines, then file.
+- **Full pass**: one self-contained HTML page (use the `to-html` skill if it's installed). It opens with the summary from the playbook's closing requirement, verdict first, then the 13 sections in order. Save it where the user names; if they named no place, ask. Never write the result as loose `.md` files.
+- **Single section**: in chat. If it runs past ~80 lines, make it the same kind of HTML page.
 - **Financial projections (section 7)**: Offer `.xlsx` output via the xlsx skill if available.
 - **Validation plan (section 12)**: Always end with a clear day-by-day calendar + the decision rule (build / kill / pivot at end of 30 days).
 
 ## When the user has skipped sections in their inputs
 
-Don't fabricate. If the user gave you product name + problem but no competitors and no pricing hypothesis, run sections that work (1, 4, 9, 12) and **explicitly skip** sections that need the missing inputs — list what's missing and why. A partial honest output beats a complete fabricated one.
+Don't fabricate, and don't skip what research can fill. Missing competitors: find them (playbook section 2). Missing price: section 5 proposes three. Skip a section only when it needs a fact only the user has and `references/inputs.md` gives no default for it; list what's missing and why. A partial honest output beats a complete fabricated one.
 
 ## When the user pushes back on the verdict
 

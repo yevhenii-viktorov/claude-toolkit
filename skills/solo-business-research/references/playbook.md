@@ -11,7 +11,8 @@ Optimize for bootstrapped execution, fast validation, low burn, and realistic fo
 For every claim, separate:
 1. **VERIFIED FACT** — sourced from a citable URL, the user's own data, or direct observation
 2. **ESTIMATE** — your reasoned guess with the reasoning shown
-3. **ASSUMPTION** — input the user provided that may not be true
+3. **ASSUMPTION** — a claim about users or the market, from the user or a default, not yet checked
+   **DECISION** — a choice the user made (price, stack, scope); check its consequences, not the choice
 4. **RISK** — what could go wrong with this claim being incorrect
 5. **VALIDATION METHOD** — how the user could verify this in <1 week
 
@@ -44,7 +45,9 @@ Then answer:
 
 ## Section 2 — Competitor Reverse Engineering
 
-Research the listed competitors (or find 5 if the user didn't name them). For each, build a profile:
+Research the listed competitors (or find 5 if the user didn't name them). Count what people use instead, too: a spreadsheet, a free tool, a manual habit, or doing nothing. Those are usually the real competition for a new product. Then state how many products already make the same promise to the same buyer, free ones included, and link them.
+
+For each competitor, build a profile:
 
 - Product category (be specific — "habit tracker for ADHD" not "productivity app")
 - Target customer (with evidence — case studies on their site, who their marketing speaks to)
@@ -58,12 +61,12 @@ Research the listed competitors (or find 5 if the user didn't name them). For ea
 - Funding status — Crunchbase or "bootstrapped" if no record
 - ~~Estimated revenue range~~ — **skip this; for private companies it's noise.** Use *traffic signals* (SimilarWeb), *App Store rank*, or *paid-tier inference from review counts* instead.
 - Strengths
-- Weaknesses (pull 1–2 quoted complaints from G2/Capterra/Reddit/AppStore reviews)
+- Weaknesses (pull 1–2 complaints from G2/Capterra/Reddit/AppStore reviews, word for word with links; see standards.md on quotes)
 - Customers they ignore (segments their pricing/positioning doesn't serve)
 - Feature bloat / complexity opportunities (where they've gotten too heavy for new users)
 - Switching friction (data export? lock-in? brand loyalty?)
 
-Output as a markdown competitive matrix.
+Output as a competitive matrix.
 
 Then produce:
 - **5 positioning angles a solo builder could take**
@@ -426,7 +429,7 @@ End with one sentence: *"If you do nothing else, do this:"*
 
 ## Cross-section closing requirement
 
-When running the full 13-section pass, end with a `00-summary.md` file (1 page max) containing:
+When running the full 13-section pass, open the page with a summary (one screen at most) containing:
 - The one-line idea
 - The verdict (Build / Build-if / Pivot / Kill)
 - The 3 reasons for the verdict
