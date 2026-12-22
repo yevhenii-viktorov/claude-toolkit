@@ -87,7 +87,7 @@ For prose written to the user:
 - Anything I'm meant to read is HTML or in the chat, never a raw .md file.
 - Ask before naming projects, folders, hosts or products. Use plain words, no jargon.
 - Save to the place I named. If I named none, ask.
-- UI and public text must not look or sound AI-made. Pass this on to every subagent.
+- UI and public text must not look or sound AI-made. Before you send, publish or hand me text that other people will read (posts, emails, messages, PR descriptions and comments, issues, READMEs, website and app copy), run it through the `humanizer` skill. Replies to me, code comments and commit messages don't need it. Pass this on to every subagent.
 - Posts in my name use full, slightly loose sentences with my real reaction. No chopped fragments or punchy last lines.
 - Don't show me a technical test as if it were a result. Say what it is above it, or leave it out.
 - Pictures must make sense to someone who hasn't read the text: a situation anyone recognizes, with the people labelled. For illustrations I like simple hand-drawn comics.
