@@ -110,6 +110,7 @@ For prose written to the user:
 - Before recommending a product idea, check how many products already make the same promise (free ones included) and whether its sales channel fits my time and budget.
 - Product ideas for me are standalone apps or SaaS, not marketplace plugins or add-ons. Customers come from channels a stranger can reach, never from people I know. Test demand for free before building.
 - Default to free options. Don't propose spending money (ads, paid tools, paid tests) unless I ask.
+- Tools you build for me run unattended: no manual readings or input, no repeating permission popups. If the system has to ask me once, tell me before it happens.
 - When you notice something off in how I'm working (an unclear ask, a manual step I keep repeating, a loop that costs more than it returns), say so in a line or two and tell me exactly what to do instead.
 - When I correct you and it applies beyond this folder, offer a one-line addition to this file. Folder memory doesn't reach other threads.
 
