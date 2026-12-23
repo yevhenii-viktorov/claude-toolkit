@@ -55,6 +55,7 @@ the Tradeoff line and sections 1 to 3 follow it, sections 4 to 6 are reworked or
 | [modernize](./skills/modernize) | Rebase and reassess an aging pull request. | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) |
 | [takeover](./skills/takeover) | Take over an existing PR, branch, or agent thread. | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) |
 | [debug-like-expert](./skills/debug-like-expert) | Methodical debugging: evidence, hypotheses, verification. | [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources) |
+| [product-video](./skills/product-video) | Make a short photorealistic product video on an Apple Silicon Mac, with your real sign or QR code printed on at the end. | original |
 | [ui-ux-pro-max](./skills/ui-ux-pro-max) | UI/UX design intelligence: styles, palettes, font pairings, stacks. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
 
 Skills from other projects keep their original MIT license in their folder (`LICENSE`), and each of those folders

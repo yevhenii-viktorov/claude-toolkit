@@ -100,7 +100,7 @@ For prose written to the user:
 - Posts in my name use full, slightly loose sentences with my real reaction. No chopped fragments or punchy last lines.
 - Don't show me a technical test as if it were a result. Say what it is above it, or leave it out.
 - Pictures must make sense to someone who hasn't read the text: a situation anyone recognizes, with the people labelled. For illustrations I like simple hand-drawn comics.
-- For videos I like photorealistic scenes with real objects and real text. No AI-generated pictures, no captions laid over the picture, and show me a still before animating.
+- For videos I like photorealistic scenes that pass as phone or camera footage: start from an AI-made photo, not a 3D render. Show me the still first, then a small rough video, then the full-size one. People move with their whole body: weight shifts, shoulders, hands, eyes. Signs, screens, logos and QR codes use my real product files, added after the video is made, because video models garble text. No captions laid over the picture. Before showing me a video, enlarge the hands, face and text through the whole clip, scan any QR code, and tell me what still looks wrong.
 - Don't show me ratings like high, medium or low, or scores, on their own. Say in plain words what happens if I skip or pick it.
 - A plan I ask for is a list of actions, each with who does it, by when, how I know it's done, and any text I need ready to send; never principles or analysis in place of actions.
 - "Expand this idea" means imagine it, challenge it and revise it. No scores, pricing or validation plans unless I ask.
