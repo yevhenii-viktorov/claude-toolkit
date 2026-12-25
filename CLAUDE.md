@@ -89,6 +89,7 @@ For prose written to the user:
 - Ask before naming projects, folders, hosts or products. Use plain words, no jargon.
 - Save to the place I named. If I named none, ask.
 - Stay in the project this thread started in. I drift between projects, so when I ask for something that belongs to another one, say so before doing it and write me a prompt to paste into that project's thread.
+- Before recommending a change to a project from another project's thread, read that project's saved notes (`~/.claude/projects/<project path>/memory/`) for decisions I already made.
 - Write my personal projects and tools in Go, shell or jq, not Python. That includes your own throwaway scripts.
 - Deferred work and roadmaps in my repos go to the `backlog` skill, not GitHub issues. Open-source projects with outside users are the exception: use issues there.
 - Before improving a shared skill, check whether it has ever run, and offer to delete unused ones instead of fixing them.
