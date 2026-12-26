@@ -16,7 +16,8 @@ What the sources file should say:
   size.
 - **seodata.dev**: 20 lookups a day without a key. Volume 0 also comes back for keywords it has no data on, so read it as
   unknown. Singular and plural differ a lot ("linktree alternative" 480, "linktree alternatives" 9,900).
-- **Count only "X alternative" keywords as buyer demand.** A category term ("time tracking software", 14,800) passes any idea.
+- **Do not judge an idea by search volume, click price or trend.** A test on known cases on 2026-12-26 found that none of them
+  told the successes from the failures. Use the numbers as background only.
 - **Google autocomplete** works: `suggestqueries.google.com/complete/search?client=firefox&q=...`.
 - **pricehiked.com/llms.txt** lists recent hikes in plain text with stable IDs. On 2026-12-26 its newest was from Nov 12.
 - **Blocked for scripts:** Reddit, G2, Capterra and the Wayback Machine's index (403 or 404). The Arctic Shift Reddit
@@ -24,6 +25,7 @@ What the sources file should say:
 
 A working script exists on the Mac, outside this repo:
 `~/.t3/scratch/2026-12-26-how-to-properly-investigate-ponential-8ca8be43/saas-signals.sh` (`numbers "keyword"...` prints volume,
-click price and the 5-year trend). The T3 scheduled task "Weekly SaaS idea check" uses it, so copy it, don't move it.
+click price and the 5-year trend). Nothing runs it any more: the T3 scheduled task "Weekly SaaS idea check" is paused and
+its new text does not call it. Copy it from there if it is needed.
 
-Settled by: sources.md updated, and the skill's search step getting its numbers from a copy of the script's `numbers` command.
+Settled by: sources.md updated with the points above, and nothing in the skill passing or failing an idea on search numbers alone.
