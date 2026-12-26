@@ -32,6 +32,8 @@ the Tradeoff line and sections 1 to 3 follow it, sections 4 to 6 are reworked or
 | [wait-what](./skills/wait-what) | Re-pitch the last message when it didn't land (manual). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [wtf](./skills/wtf) | Stop and explain what's going on, with context (manual). | original |
 | [humanizer](./skills/humanizer) | Make AI-sounding text read like a person wrote it; posts in your name follow your own voice. | [phuryn/product-engineering](https://github.com/phuryn/product-engineering) `work-humanizer`, modified |
+| [fact-checker](./skills/fact-checker) | Check every factual claim in a draft or report against its original source. | original |
+| [viral-recipe](./skills/viral-recipe) | Find what made your published posts work, from the numbers recorded in your post queue. | original |
 | [writing-for-agents](./skills/writing-for-agents) | How to write skills, AGENTS.md/CLAUDE.md and other docs agents read. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [writing-fragments](./skills/writing-fragments) | Grilling session that mines raw fragments for a future article (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [writing-beats](./skills/writing-beats) | Shape an article as a journey of beats, one beat at a time (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
