@@ -124,6 +124,7 @@ For prose written to the user:
 - **Settle a thread only after a full `/wrap-up`**, even when the user asks whether it can be closed.
 - **Stop only processes you started, by PID or port.** Never use `pkill` or `killall`.
 - **Split work across the linked machines.** When starting several jobs, spread them roughly evenly by what each job needs and how busy each machine is, and show the split with the list. A thread can also send subagents to another machine.
+- **Astra judges visual work.** For anything visual (pages, designs, pictures, charts, video), do the work yourself, then have the latest Astra look at the result once before you show me: `delegate_task`, low effort, with the brief and the image files (stills for a video), asking only what looks wrong. Fix what holds up. Its quota is small, so no making, drafting or repeat rounds by Astra unless I ask.
 
 ---
 
