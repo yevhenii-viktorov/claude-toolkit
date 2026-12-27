@@ -1,7 +1,114 @@
 # claude-toolkit
 
-A collection of reusable resources for [Claude Code](https://docs.claude.com/en/docs/claude-code)
-and Codex: behavioral guidelines and skills for building, reviewing, and shipping software.
+My setup for [Claude Code](https://docs.claude.com/en/docs/claude-code) and Codex: a rules file and
+skills for planning, reviewing, writing and shipping. Most of the skills are other people's work, and
+they're [credited below](#credits).
+
+## Before you install
+
+### Some skills act without asking
+
+These are made for handing work over and walking away, so they don't stop to check with you. Your agent's own
+permission prompts still apply, unless you've turned them off.
+
+| Skill | What it does on its own |
+|-------|-------------------------|
+| `full-send` | Commits, opens a pull request, force-pushes its branch after a rebase, and **merges it** once checks and reviews pass. It also skips "ask before testing" rules in your project. |
+| `full-stop` | The same, except it leaves the merge to you. It starts when you write "full stop", **even if you only meant it as emphasis**. |
+| `modernize` | Rebases an old pull request and force-pushes the branch. |
+| `takeover` | Continues someone else's branch or pull request with `modernize`, `file-pr` and `babysit-pr`. |
+| `file-pr` | Opens a real pull request, not a draft, and names the AI model in the description. |
+| `babysit-pr` | Pushes fixes for review findings and CI failures, replies to review comments from your account and resolves them. It merges only if you asked for that. |
+| `council` | Sends the work to at least two models, applies the advice your agent agrees with and repeats, up to three rounds. **Every round is paid usage on each model.** |
+| `sol-loop` | Up to three review rounds with GPT Sol, or five for things like security and data loss. That's paid usage too. |
+| `claude-handoff` | Starts a new Claude session in the background. |
+| `catch-up` | Sends your whole conversation to subagents, one for each part of it. "Where are we?" is enough to start it. |
+| `brainstorm` | Commits the plan it wrote to your current branch. |
+| `ui-ux-pro-max` | Tells the agent to install Python if you don't have it. |
+| `product-video` | Downloads a 35 GB video model the first time. |
+
+Force pushes use `--force-with-lease`, so they stop if somebody else pushed to the branch in the meantime.
+
+If you don't want one of these, [copy only the skills you like](#picking-single-skills) instead of
+running the installer.
+
+### What you need
+
+Git, macOS or Linux, and Claude Code or Codex. I haven't tried it on Windows. Most skills are only text and
+need nothing else. These need more:
+
+| Skill | Needs |
+|-------|-------|
+| `full-send`, `full-stop`, `file-pr`, `babysit-pr`, `modernize`, `takeover`, `leaving-pr-comments`, and the Go and Java reviews when you point them at a pull request | [`gh`](https://cli.github.com), signed in |
+| `babysit-pr` | `python3`. By default it waits for a review from the Greptile or Macroscope bot, and `--until green` is for repos without one. |
+| `council` | Models from two providers, for example Claude and GPT. With one provider it asks before running a weaker version. |
+| `sol-loop`, `full-send`, `full-stop` | GPT Sol |
+| `catch-up`, `ui-ux-pro-max` | `python3` |
+| `humanizer` | `python3` for its optional check |
+| `wrap-up` | `jq`, for conversations that were compacted |
+| `viral-recipe` | `jq`, and a post queue your agent can read (I use my own, so this one probably won't work for you) |
+| `product-video` | An Apple Silicon Mac (I've only tested 64 GB of memory), `uv`, `ffmpeg`, Go and Swift |
+
+Several skills use [T3 Code](https://github.com/pingdotgg/t3code) tools when they're there and do without
+them when they aren't.
+
+## Installation
+
+```bash
+git clone https://github.com/yevhenii-viktorov/claude-toolkit.git
+cd claude-toolkit
+./install.sh
+```
+
+This links every skill into `~/.claude/skills/` (Claude Code) and `~/.codex/skills/` (Codex), for whichever
+of the two you have. If you already have a skill with the same name, yours is moved to
+`~/.local/share/claude-toolkit/backups/` and the script tells you. Your `CLAUDE.md` and `AGENTS.md` aren't
+touched.
+
+Keep the clone where it is, because the links point into it. To move it, uninstall first and install again
+from the new place.
+
+### Adding my rules too
+
+```bash
+./install.sh --with-rules
+```
+
+This makes every session follow [`CLAUDE.md`](./CLAUDE.md):
+
+- **Claude Code**: a line importing the file goes at the top of your `~/.claude/CLAUDE.md`, and what you had
+  stays below it.
+- **Codex**: your `~/.codex/AGENTS.md` is **replaced** by a link to the file, because Codex doesn't follow
+  imports. Yours goes to the backup folder, and Codex won't read it until you uninstall.
+
+Read the file before you do this. Sections 1 to 6 are for anybody, but section 7 and "T3 Code Threads" are how
+I personally like to work: my Gmail for alerts, Go instead of Python, no em dashes. Copying sections 1 to 6
+into your own `CLAUDE.md` is probably what you want.
+
+### Updating
+
+```bash
+git pull && ./install.sh
+```
+
+The skills are links into the clone, so `git pull` alone already changes what your agent does. Run the script
+again to pick up new skills and drop removed ones. If you added the rules, they stay added.
+
+### Uninstalling
+
+```bash
+./install.sh --uninstall
+```
+
+This removes the links and the rules import, and puts back every skill and `AGENTS.md` it had moved away.
+Things you added or changed yourself since then stay. After that you can delete the clone.
+
+### Picking single skills
+
+Copy the folders you want from `skills/` into `~/.claude/skills/` or `~/.codex/skills/`. Some skills call
+others, so copy them together: `grill-me` needs `grilling`, `grill-with-docs` needs `grilling` and
+`domain-modeling`, `full-stop` needs `full-send`, and `full-send` needs `sol-loop`, `file-pr`, `babysit-pr`
+and `leaving-pr-comments`.
 
 ## Contents
 
@@ -9,7 +116,7 @@ and Codex: behavioral guidelines and skills for building, reviewing, and shippin
 
 [`CLAUDE.md`](./CLAUDE.md) — copy-paste-ready behavioral rules that reduce common LLM
 coding mistakes (think before coding, simplicity, surgical changes, define done, plan/execute/report, writing style).
-Drop into any project root, or merge into `~/.claude/CLAUDE.md` for global use.
+Copy sections 1 to 6 into your own; the rest is how I work.
 Adapted from [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) (MIT):
 the Tradeoff line and sections 1 to 3 follow it, sections 4 to 6 are reworked or new.
 
@@ -42,8 +149,8 @@ the Tradeoff line and sections 1 to 3 follow it, sections 4 to 6 are reworked or
 | [whats-next](./skills/whats-next) | Write a handoff document for continuing in a fresh session (manual). | [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources), modified |
 | [wrap-up](./skills/wrap-up) | Close out a conversation: finish, capture or drop every loose end (manual). | original |
 | [catch-up](./skills/catch-up) | Catch up on where a long thread stands, rebuilt from its full transcript rather than memory. | original |
-| [solo-business-research](./skills/solo-business-research) | Solo-builder product research: worth building, 4-8 week MVP, first paying users. | own, built from public posts whose authors weren\'t recorded |
-| [research-validated-saas-ideas](./skills/research-validated-saas-ideas) | Top 5 SaaS ideas in validated markets, each winning on one visible edge, buildable in two weeks. | own, built from public posts whose authors weren\'t recorded |
+| [solo-business-research](./skills/solo-business-research) | Solo-builder product research: worth building, 4-8 week MVP, first paying users. | own, built from public posts whose authors weren't recorded |
+| [research-validated-saas-ideas](./skills/research-validated-saas-ideas) | Top 5 SaaS ideas in validated markets, each winning on one visible edge, buildable in two weeks. | own, built from public posts whose authors weren't recorded |
 | [council](./skills/council) | Review council of user-chosen models (two providers by default), with a prompted single-provider fallback. | [t3dotgg/tstack](https://github.com/t3dotgg/tstack), modified |
 | [sol-loop](./skills/sol-loop) | Review changes with GPT Sol in a loop before filing a PR. | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) |
 | [golang-code-review](./skills/golang-code-review) | Rigorous, idiomatic Go code review for diffs, PRs, and whole packages. | original |
@@ -68,36 +175,13 @@ has a README that names its source.
 Most of this repo is other people's work, collected and in places changed:
 
 - [Matt Pocock](https://github.com/mattpocock/skills): 16 skills, including the grilling, writing, handoff and teach ones.
-- [Theo Browne](https://github.com/t3dotgg/tstack): 10 skills: the PR workflow ones, `sol-loop` and `council`.
+- [Theo Browne](https://github.com/t3dotgg/tstack): 9 skills: the PR workflow ones, `sol-loop` and `council`.
 - [Lex Christopherson](https://github.com/glittercowboy/taches-cc-resources): `debug-like-expert`, `whats-next` and the plan format in `brainstorm`.
 - [Jesse Vincent](https://github.com/obra/superpowers): the conversation style in `brainstorm`.
 - [Umputun](https://github.com/umputun/cc-thingz): `backlog`.
 - [Next Level Builder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill): `ui-ux-pro-max`.
 - [Paweł Huryn](https://github.com/phuryn/product-engineering): the base of `humanizer`.
 - [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills): the base of `CLAUDE.md`.
-
-## Installation
-
-```bash
-git clone https://github.com/yevhenii-viktorov/claude-toolkit.git
-cd claude-toolkit
-./install.sh
-```
-
-`install.sh` links every skill into `~/.claude/skills/` (Claude Code) and `~/.codex/skills/` (Codex).
-It adds an `@<clone>/CLAUDE.md` import to the top of `~/.claude/CLAUDE.md`, so anything else in that file
-stays as machine-specific notes, and links `~/.codex/AGENTS.md` to `CLAUDE.md` (Codex does not follow
-imports). It only touches agents that are installed. Anything it replaces or rewrites is backed up first
-(`~/.Trash` on macOS, `~/.local/share/claude-toolkit-backups` elsewhere).
-
-The skills are links into the clone, so pulling updates them. Re-run the script after pulling to pick up
-new skills:
-
-```bash
-git pull && ./install.sh
-```
-
-To pick and choose instead, copy single folders from `skills/` into `~/.claude/skills/` or `~/.codex/skills/`.
 
 ## License
 

@@ -1,75 +1,190 @@
 #!/bin/sh
-# Link this repo's skills and CLAUDE.md into Claude Code and Codex.
+# Link this repo's skills into Claude Code and Codex, or take them out again.
 # Safe to re-run: correct links are kept, anything else in the way is moved to a backup folder.
 set -eu
 
-repo=$(cd "$(dirname "$0")" && pwd)
-if [ -d "$HOME/.Trash" ]; then backup_root="$HOME/.Trash"; else backup_root="$HOME/.local/share/claude-toolkit-backups"; fi
-backup="$backup_root/claude-toolkit-replaced-$(date +%Y%m%d-%H%M%S)"
-
-link() {
-  src=$1
-  dest=$2
-  if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$src" ]; then
-    return 0
-  fi
-  if [ -e "$dest" ] || [ -L "$dest" ]; then
-    mkdir -p "$backup"
-    mv "$dest" "$backup/$(printf '%s' "${dest#"$HOME"/}" | tr / _ | sed 's/^\.//')"
-    echo "moved old $dest to $backup"
-  fi
-  mkdir -p "$(dirname "$dest")"
-  ln -s "$src" "$dest"
-  echo "linked $dest"
+usage() {
+  cat <<'USAGE'
+usage: ./install.sh                link the skills; your CLAUDE.md and AGENTS.md stay as they are
+       ./install.sh --with-rules   also import this repo's CLAUDE.md into yours and replace Codex's AGENTS.md with it
+       ./install.sh --uninstall    remove all of it and put back what was there before
+USAGE
 }
 
-# Claude Code follows @imports, so each machine keeps its own CLAUDE.md for
-# machine-specific notes and imports the shared rules from this repo.
-import_claude_md() {
-  file=$1/CLAUDE.md
-  line="@$repo/CLAUDE.md"
-  if [ -L "$file" ] && [ "$(readlink "$file")" = "$repo/CLAUDE.md" ]; then
-    rm "$file"
-  fi
-  if [ -f "$file" ] && grep -qxF "$line" "$file"; then
+mode=${1-}
+case $mode in
+  '' | --with-rules | --uninstall) ;;
+  -h | --help) usage; exit 0 ;;
+  *) usage >&2; exit 2 ;;
+esac
+
+repo=$(cd "$(dirname "$0")" && pwd)
+rules=$repo/CLAUDE.md
+data=$HOME/.local/share/claude-toolkit
+backup=$data/backups/$(date +%Y%m%d-%H%M%S)-$$
+claude_home=${CLAUDE_CONFIG_DIR:-$HOME/.claude}
+codex_home=${CODEX_HOME:-$HOME/.codex}
+
+points_to() { [ -L "$1" ] && [ "$(readlink "$1")" = "$2" ]; }
+has_import() { [ -f "$1" ] && grep -qxF "@$rules" "$1"; }
+
+note_created() {
+  mkdir -p "$data"
+  printf '%s\n' "$1" >> "$data/created"
+}
+was_created() { [ -f "$data/created" ] && grep -qxF "$1" "$data/created"; }
+
+link() {
+  if points_to "$2" "$1"; then
     return 0
   fi
-  if [ -e "$file" ] || [ -L "$file" ]; then
-    mkdir -p "$backup"
-    cp -P "$file" "$backup/$(printf '%s' "${file#"$HOME"/}" | tr / _ | sed 's/^\.//')"
-    { printf '%s\n\n' "$line"; cat "$file"; } > "$file.tmp.$$"
-  else
-    printf '%s\n' "$line" > "$file.tmp.$$"
+  if [ -e "$2" ] || [ -L "$2" ]; then
+    mkdir -p "$backup${2%/*}"
+    mv "$2" "$backup$2"
+    echo "moved your $2 to $backup$2"
   fi
-  mv "$file.tmp.$$" "$file"
-  echo "added shared rules import to $file"
+  ln -s "$1" "$2"
+  echo "linked $2"
+}
+
+# Remove one of our links and put back the newest thing it replaced. An absolute link
+# that leads nowhere is skipped: it is what a moved clone leaves behind.
+unlink_and_restore() {
+  rm "$1"
+  echo "removed $1"
+  found=
+  for old in "$data"/backups/*; do
+    if [ -L "$old$1" ] && [ ! -e "$old$1" ]; then
+      case $(readlink "$old$1") in /*) continue ;; esac
+    fi
+    if [ -e "$old$1" ] || [ -L "$old$1" ]; then
+      found=$old$1
+    fi
+  done
+  if [ -n "$found" ]; then
+    mv "$found" "$1"
+    echo "put back your $1"
+  fi
 }
 
 install_skills() {
-  home=$1
-  if [ ! -d "$home" ]; then
-    return 0
+  if [ ! -d "$1/skills" ]; then
+    mkdir "$1/skills"
+    note_created "$1/skills"
   fi
   for skill in "$repo"/skills/*/; do
-    name=$(basename "$skill")
-    link "$repo/skills/$name" "$home/skills/$name"
+    skill=${skill%/}
+    link "$skill" "$1/skills/${skill##*/}"
   done
-  for entry in "$home"/skills/*; do
+  for entry in "$1"/skills/*; do
     if [ -L "$entry" ] && [ ! -e "$entry" ]; then
       case $(readlink "$entry") in
-        "$repo"/*) rm "$entry" && echo "removed stale $entry" ;;
+        "$repo"/*) unlink_and_restore "$entry" ;;
       esac
     fi
   done
 }
 
-claude_home=${CLAUDE_CONFIG_DIR:-$HOME/.claude}
-codex_home=${CODEX_HOME:-$HOME/.codex}
-install_skills "$claude_home"
-install_skills "$codex_home"
-if [ -d "$claude_home" ]; then
-  import_claude_md "$claude_home"
+uninstall_skills() {
+  for entry in "$1"/skills/*; do
+    if [ -L "$entry" ]; then
+      case $(readlink "$entry") in
+        "$repo"/*) unlink_and_restore "$entry" ;;
+      esac
+    fi
+  done
+  if was_created "$1/skills"; then
+    rmdir "$1/skills" 2>/dev/null || echo "kept $1/skills, it has skills of yours"
+  fi
+}
+
+# Claude Code follows @imports, so each machine keeps its own CLAUDE.md for
+# machine-specific notes and imports the shared rules from this repo.
+# Writing into the file instead of replacing it keeps its permissions, and its link if it is one.
+add_import() {
+  if points_to "$1" "$rules"; then
+    rm "$1"
+  fi
+  if has_import "$1"; then
+    return 0
+  fi
+  if [ -f "$1" ]; then
+    mkdir -p "$backup${1%/*}"
+    cp -p "$1" "$backup$1"
+    { printf '@%s\n\n' "$rules"; cat "$backup$1"; } > "$1"
+  elif [ -L "$1" ]; then
+    echo "skipped $1: it is a link that leads nowhere" >&2
+    return 0
+  else
+    printf '@%s\n' "$rules" > "$1"
+    note_created "$1"
+  fi
+  echo "added the rules import to $1"
+}
+
+remove_import() {
+  if ! has_import "$1"; then
+    return 0
+  fi
+  rest=$(mktemp)
+  if [ "$(sed -n 1p "$1")" != "@$rules" ]; then
+    grep -vxF "@$rules" "$1" > "$rest" || true
+  elif [ -z "$(sed -n 2p "$1")" ]; then
+    tail -n +3 "$1" > "$rest"
+  else
+    tail -n +2 "$1" > "$rest"
+  fi
+  cat "$rest" > "$1"
+  rm "$rest"
+  echo "removed the rules import from $1"
+  for old in "$data"/backups/*; do
+    if cmp -s "$old$1" "$1"; then
+      rm "$old$1"
+    fi
+  done
+  if [ ! -s "$1" ] && was_created "$1"; then
+    rm "$1"
+  fi
+}
+
+if [ ! -d "$claude_home" ] && [ ! -d "$codex_home" ]; then
+  echo "Neither $claude_home nor $codex_home exists. Start Claude Code or Codex once, then run this again." >&2
+  exit 1
 fi
-if [ -d "$codex_home" ]; then
-  link "$repo/CLAUDE.md" "$codex_home/AGENTS.md"
+
+if [ "$mode" = --uninstall ]; then
+  for home in "$claude_home" "$codex_home"; do
+    uninstall_skills "$home"
+  done
+  remove_import "$claude_home/CLAUDE.md"
+  if points_to "$codex_home/AGENTS.md" "$rules"; then
+    unlink_and_restore "$codex_home/AGENTS.md"
+  fi
+  if [ -d "$data" ]; then
+    rm -f "$data/created"
+    find "$data" -depth -type d -exec rmdir {} \; 2>/dev/null || true
+  fi
+  if [ -d "$data" ]; then
+    echo "Some older copies of your files are still in $data/backups."
+  fi
+  echo "Uninstalled. You can delete $repo now."
+  exit 0
+fi
+
+for home in "$claude_home" "$codex_home"; do
+  if [ -d "$home" ]; then
+    install_skills "$home"
+  fi
+done
+
+if [ "$mode" = --with-rules ] || has_import "$claude_home/CLAUDE.md" ||
+  points_to "$claude_home/CLAUDE.md" "$rules" || points_to "$codex_home/AGENTS.md" "$rules"; then
+  if [ -d "$claude_home" ]; then
+    add_import "$claude_home/CLAUDE.md"
+  fi
+  if [ -d "$codex_home" ]; then
+    link "$rules" "$codex_home/AGENTS.md"
+  fi
+else
+  echo "Skills are linked. CLAUDE.md and AGENTS.md were left alone (--with-rules adds the rules)."
 fi
