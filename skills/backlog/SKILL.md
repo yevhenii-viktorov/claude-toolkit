@@ -80,13 +80,13 @@ itself, so the question text still names the item and carries the one-line reaso
   user-visible symptom; say so rather than inflating one.
 
 Each of the last three is ONE line carrying a word and the fact behind it — the word alone asks the user
-to take the call on trust, the fact is what lets him disagree with it, and the length is what keeps the
+to take the call on trust, the fact is what lets them disagree with it, and the length is what keeps the
 briefing readable above its question. Judge all four against the repo as it stands rather than against
 the item's own account: the reasoning in a file goes stale the same way its `where` does.
 
 ## Every item as the argument
 
-`/workflow:backlog --all` walks every current item to a disposition. Check this mode before slug handling.
+`/backlog --all` walks every current item to a disposition. Check this mode before slug handling.
 An argument that starts with `-` is option syntax, so a file whose name begins with `-` cannot be reached
 as a slug; `all.md` is still an ordinary slug and unaffected.
 
@@ -117,7 +117,7 @@ as a slug; `all.md` is still an ordinary slug and unaffected.
 
 ## A slug as the argument
 
-`/workflow:backlog <slug>` names one item: `docs/backlog/<slug>.md`, the file name without its extension. Read
+`/backlog <slug>` names one item: `docs/backlog/<slug>.md`, the file name without its extension. Read
 that file alone, verify its `where` the same way step 2 below does when it has one, print the briefing
 above for it, and go straight to the fix-or-drop question — skip the listing, which is not what was
 asked for. A slug matching no file is a mistake worth saying plainly: report it and list what is there
