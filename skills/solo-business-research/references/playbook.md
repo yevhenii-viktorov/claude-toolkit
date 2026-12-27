@@ -381,7 +381,12 @@ A 30-day plan that tells the user whether to build, before they build.
 **Required activities:**
 - 10–20 user interviews (with people in the target segment)
 - Landing page test (specific page with email capture)
-- Pricing smoke test (Stripe checkout that 404s after intent — measure clicks)
+- Pricing smoke test (buy button with a real price, no payment taken — measure clicks). After the click, say the product isn't available yet and ask five questions; what they tried and their budget are stronger evidence than the click:
+  1. Which of these best describes your situation?
+  2. What result do you want?
+  3. What have you already tried that didn't work?
+  4. What budget would you be happy with?
+  5. Anything else we should know?
 - Competitor review mining (read 50+ reviews on G2/AppStore/Reddit, extract patterns)
 - Manual workflow simulation (do the thing for 3 customers by hand, measure time/effort)
 - 5 direct sales conversations (offer to be paid for the manual version)
