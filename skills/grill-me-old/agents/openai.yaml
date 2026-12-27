@@ -1,5 +1,0 @@
-interface:
-  display_name: "Grill Me (old)"
-  short_description: "Sharpen a plan one question at a time"
-policy:
-  allow_implicit_invocation: false

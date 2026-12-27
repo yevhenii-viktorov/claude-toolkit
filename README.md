@@ -134,8 +134,6 @@ the Tradeoff line and sections 1 to 3 follow it, sections 4 to 6 are reworked or
 | [brainstorm](./skills/brainstorm) | Transform ambiguous ideas into executable plans through conversational discovery. | based on [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources) `create-plans` and [obra/superpowers](https://github.com/obra/superpowers) `brainstorming` |
 | [grilling](./skills/grilling) | Stress-test a plan, decision, or idea a round of questions at a time. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [grill-me](./skills/grill-me) | Manual shortcut that starts `grilling`. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [grilling-old](./skills/grilling-old) | Earlier version of `grilling` that asks one question at a time. | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| [grill-me-old](./skills/grill-me-old) | Manual shortcut that starts `grilling-old`. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [grill-with-docs](./skills/grill-with-docs) | Grilling session that also writes the project's glossary and ADRs as you go (manual). | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [domain-modeling](./skills/domain-modeling) | Build and sharpen a project's domain model in `GLOSSARY.md` and ADRs. | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | [loop-me](./skills/loop-me) | Grill yourself into workflow specs over several sessions (manual, beta). | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -181,7 +179,7 @@ has a README that names its source.
 
 Most of this repo is other people's work, collected and in places changed:
 
-- [Matt Pocock](https://github.com/mattpocock/skills): 16 skills, including the grilling, writing, handoff and teach ones.
+- [Matt Pocock](https://github.com/mattpocock/skills): 14 skills, including the grilling, writing, handoff and teach ones.
 - [Theo Browne](https://github.com/t3dotgg/tstack): 9 skills: the PR workflow ones, `sol-loop` and `council`.
 - [Lex Christopherson](https://github.com/glittercowboy/taches-cc-resources): `debug-like-expert`, `whats-next` and the plan format in `brainstorm`.
 - [Jesse Vincent](https://github.com/obra/superpowers): the conversation style in `brainstorm`.
