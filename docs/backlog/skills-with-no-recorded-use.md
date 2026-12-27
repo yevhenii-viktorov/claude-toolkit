@@ -3,20 +3,22 @@ worth: later
 where: skills/
 added: 2026-12-22
 ---
-# 24 of 39 skills have no recorded use
+# 19 of 42 skills have no recorded use
 
-Counted on 2026-12-22 over Claude Code and T3 Code history since mid-October: no Skill tool call, and no `$name` or
-`/name` typed. Every skill's description loads into every session, so dead ones cost context and make the right one
-harder to pick.
+Every skill's description loads into every session, so dead ones cost context and make the right one harder to pick.
 
-- Added 2026-11-04 to 11-10: babysit-pr, debug-like-expert, file-pr, full-send, full-stop, grill-me-old, grilling-old,
-  java-code-style, leaving-pr-comments, modernize, sol-loop, takeover, ui-ux-pro-max, whats-next.
-- Added 2026-11-28 or later, so less proven: claude-handoff, handoff, loop-me, teach, to-questionnaire, wait-what,
-  writing-beats, writing-fragments, writing-shape, wtf.
+Recounted on 2026-12-27 over Claude Code, T3 Code and Codex history on all three machines: skill calls, `/name` and
+`$name` typed by the owner, and `SKILL.md` files opened by Codex. Mentions in reviews and install tests don't count.
 
-The count misses skills that Codex opens as files. At least ui-ux-pro-max was used that way (2026-12-12). Some are
-called by other skills: wrap-up names handoff, java-code-review names java-code-style.
+- No use at all: babysit-pr, claude-handoff, full-send, full-stop, grill-me-old, grilling-old, leaving-pr-comments,
+  loop-me, modernize, sol-loop, takeover, teach, to-questionnaire, wait-what, writing-beats, writing-fragments,
+  writing-shape.
+- whats-next: last used in September 2026, before it was added here.
+- viral-recipe: added 2026-12-26, too new to judge.
+- Used once or twice: debug-like-expert, fact-checker, file-pr, handoff, product-video, wtf.
 
-Low priority: nothing breaks if it waits. Unknown: which ones the owner still wants. Settled by checking the list for
-Codex use and references from other skills, then asking the owner to keep or remove each one. The `-old` copies are the
-easiest to remove first.
+What breaks if some go: full-stop needs full-send; full-send needs sol-loop, file-pr and babysit-pr; takeover needs
+modernize, file-pr and babysit-pr; file-pr and babysit-pr name leaving-pr-comments; grill-me-old needs grilling-old.
+README names most of them in its tables and credits.
+
+Unknown: which ones the owner still wants. Settled when each of the 19 is kept or deleted by the owner's choice.
