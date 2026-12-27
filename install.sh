@@ -20,8 +20,8 @@ esac
 
 repo=$(cd "$(dirname "$0")" && pwd)
 rules=$repo/CLAUDE.md
-data=$HOME/.local/share/claude-toolkit
-backup=$data/backups/$(date +%Y%m%d-%H%M%S)-$$
+data=$HOME/.local/share/claude-toolkit-backups
+backup=$data/$(date +%Y%m%d-%H%M%S)-$$
 claude_home=${CLAUDE_CONFIG_DIR:-$HOME/.claude}
 codex_home=${CODEX_HOME:-$HOME/.codex}
 
@@ -47,13 +47,14 @@ link() {
   echo "linked $2"
 }
 
-# Remove one of our links and put back the newest thing it replaced. An absolute link
-# that leads nowhere is skipped: it is what a moved clone leaves behind.
-unlink_and_restore() {
-  rm "$1"
-  echo "removed $1"
+# Put back the newest thing that was moved away from $1, unless something is there now. An
+# absolute link that leads nowhere is skipped: it is what a moved clone leaves behind.
+restore() {
+  if [ -e "$1" ] || [ -L "$1" ]; then
+    return 0
+  fi
   found=
-  for old in "$data"/backups/*; do
+  for old in "$data"/*; do
     if [ -L "$old$1" ] && [ ! -e "$old$1" ]; then
       case $(readlink "$old$1") in /*) continue ;; esac
     fi
@@ -65,6 +66,12 @@ unlink_and_restore() {
     mv "$found" "$1"
     echo "put back your $1"
   fi
+}
+
+unlink_ours() {
+  rm "$1"
+  echo "removed $1"
+  removed=1
 }
 
 install_skills() {
@@ -79,7 +86,7 @@ install_skills() {
   for entry in "$1"/skills/*; do
     if [ -L "$entry" ] && [ ! -e "$entry" ]; then
       case $(readlink "$entry") in
-        "$repo"/*) unlink_and_restore "$entry" ;;
+        "$repo"/*) unlink_ours "$entry"; restore "$entry" ;;
       esac
     fi
   done
@@ -89,8 +96,13 @@ uninstall_skills() {
   for entry in "$1"/skills/*; do
     if [ -L "$entry" ]; then
       case $(readlink "$entry") in
-        "$repo"/*) unlink_and_restore "$entry" ;;
+        "$repo"/*) unlink_ours "$entry" ;;
       esac
+    fi
+  done
+  for old in "$data"/*"$1"/skills/*; do
+    if [ -e "$old" ] || [ -L "$old" ]; then
+      restore "$1/skills/${old##*/}"
     fi
   done
   if was_created "$1/skills"; then
@@ -126,18 +138,22 @@ remove_import() {
   if ! has_import "$1"; then
     return 0
   fi
-  rest=$(mktemp)
-  if [ "$(sed -n 1p "$1")" != "@$rules" ]; then
-    grep -vxF "@$rules" "$1" > "$rest" || true
-  elif [ -z "$(sed -n 2p "$1")" ]; then
-    tail -n +3 "$1" > "$rest"
-  else
-    tail -n +2 "$1" > "$rest"
+  # head and tail, unlike grep and sed, leave every other byte as it is
+  at=$(IMPORT="@$rules" LC_ALL=C awk '$0 == ENVIRON["IMPORT"] { print NR; exit }' "$1")
+  after=$((at + 1))
+  if [ "$at" = 1 ] && [ -z "$(sed -n 2p "$1")" ]; then
+    after=3
   fi
+  rest=$(mktemp)
+  if [ "$at" -gt 1 ]; then
+    head -n "$((at - 1))" "$1" > "$rest"
+  fi
+  tail -n "+$after" "$1" >> "$rest"
   cat "$rest" > "$1"
   rm "$rest"
   echo "removed the rules import from $1"
-  for old in "$data"/backups/*; do
+  removed=1
+  for old in "$data"/*; do
     if cmp -s "$old$1" "$1"; then
       rm "$old$1"
     fi
@@ -153,22 +169,53 @@ if [ ! -d "$claude_home" ] && [ ! -d "$codex_home" ]; then
 fi
 
 if [ "$mode" = --uninstall ]; then
+  removed=
   for home in "$claude_home" "$codex_home"; do
     uninstall_skills "$home"
   done
   remove_import "$claude_home/CLAUDE.md"
   if points_to "$codex_home/AGENTS.md" "$rules"; then
-    unlink_and_restore "$codex_home/AGENTS.md"
+    unlink_ours "$codex_home/AGENTS.md"
+  fi
+  if [ -d "$codex_home" ]; then
+    restore "$codex_home/AGENTS.md"
+  fi
+  if [ -z "$removed" ]; then
+    echo "Nothing here points to $repo. If you installed from another folder, run --uninstall there." >&2
+    exit 1
   fi
   if [ -d "$data" ]; then
     rm -f "$data/created"
     find "$data" -depth -type d -exec rmdir {} \; 2>/dev/null || true
   fi
   if [ -d "$data" ]; then
-    echo "Some older copies of your files are still in $data/backups."
+    echo "Some older copies of your files are still in $data."
   fi
-  echo "Uninstalled. You can delete $repo now."
+  changes=$(git -C "$repo" status --short 2>/dev/null || true)
+  if [ -n "$changes" ]; then
+    echo "Uninstalled. Before you delete $repo, save these changes made in it, some may be yours:"
+    echo "$changes"
+  else
+    echo "Uninstalled. You can delete $repo now."
+  fi
   exit 0
+fi
+
+if [ "$mode" = --with-rules ]; then
+  case $repo in
+    *[[:space:]]*)
+      echo "Claude Code cannot import from a path with a space in it. Move $repo and try again." >&2
+      exit 1
+      ;;
+  esac
+  if [ -L "$claude_home/CLAUDE.md" ]; then
+    case $(readlink "$claude_home/CLAUDE.md") in
+      *AGENTS.md)
+        echo "Your CLAUDE.md is a link to an AGENTS.md. Copy what you like from $rules into it instead." >&2
+        exit 1
+        ;;
+    esac
+  fi
 fi
 
 for home in "$claude_home" "$codex_home"; do
@@ -182,8 +229,11 @@ if [ "$mode" = --with-rules ] || has_import "$claude_home/CLAUDE.md" ||
   if [ -d "$claude_home" ]; then
     add_import "$claude_home/CLAUDE.md"
   fi
+  # Only --with-rules may replace an AGENTS.md. A plain run just puts back a missing link.
   if [ -d "$codex_home" ]; then
-    link "$rules" "$codex_home/AGENTS.md"
+    if [ "$mode" = --with-rules ] || { [ ! -e "$codex_home/AGENTS.md" ] && [ ! -L "$codex_home/AGENTS.md" ]; }; then
+      link "$rules" "$codex_home/AGENTS.md"
+    fi
   fi
 else
   echo "Skills are linked. CLAUDE.md and AGENTS.md were left alone (--with-rules adds the rules)."

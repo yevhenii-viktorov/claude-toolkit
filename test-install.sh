@@ -26,7 +26,7 @@ start() {
   HOME=$tmp/$(echo "$case" | tr ' ' -)
   export HOME
   repo=$HOME/code/claude-toolkit
-  data=$HOME/.local/share/claude-toolkit
+  data=$HOME/.local/share/claude-toolkit-backups
   mkdir -p "$HOME/code"
   cp -R "$tmp/clone" "$repo"
 }
@@ -136,6 +136,62 @@ check "new skill is linked" [ -L "$HOME/.claude/skills/brand-new" ]
 same "own skill returns when the repo drops its namesake" mine "$(cat "$HOME/.claude/skills/council/SKILL.md")"
 run --uninstall
 same "uninstall puts everything back" "$before" "$(snap)"
+
+start "own AGENTS.md, rules imported by hand"
+lived_in
+printf '@%s/CLAUDE.md\n' "$repo" > "$HOME/.claude/CLAUDE.md"
+run
+same "plain install leaves AGENTS.md alone" "# My Codex rules" "$(cat "$HOME/.codex/AGENTS.md")"
+
+start "CLAUDE.md is a link to AGENTS.md"
+lived_in
+rm "$HOME/.claude/CLAUDE.md"
+ln -s ../.codex/AGENTS.md "$HOME/.claude/CLAUDE.md"
+before=$(snap)
+check "rules are refused" sh -c '! "$0" --with-rules > /dev/null 2>&1' "$repo/install.sh"
+same "changes nothing" "$before" "$(snap)"
+
+start "space in the clone path"
+lived_in
+mkdir "$HOME/code/my projects"
+mv "$repo" "$HOME/code/my projects/"
+repo="$HOME/code/my projects/claude-toolkit"
+check "rules are refused" sh -c '! "$0" --with-rules > /dev/null 2>&1' "$repo/install.sh"
+roundtrip
+
+start "uninstall from another folder"
+lived_in
+run
+cp -R "$repo" "$HOME/code/other"
+check "says so and fails" sh -c '! "$0" --uninstall > /dev/null 2>&1' "$HOME/code/other/install.sh"
+
+start "link deleted by hand"
+lived_in
+before=$(snap)
+run
+rm "$HOME/.claude/skills/council"
+run --uninstall
+same "uninstall puts everything back" "$before" "$(snap)"
+
+start "clone edited through a link"
+lived_in
+git -C "$repo" init -q
+git -C "$repo" add .
+git -C "$repo" -c user.name=t -c user.email=t commit -qm t
+run --with-rules
+echo "learned today" >> "$HOME/.codex/AGENTS.md"
+run --uninstall
+check "uninstall warns before the clone is deleted" grep -q "CLAUDE.md" "$tmp/out"
+check "and does not say to delete it" sh -c '! grep -q "You can delete" "$0"' "$tmp/out"
+
+start "odd bytes in CLAUDE.md"
+mkdir "$HOME/.claude"
+printf 'old\n' > "$HOME/.claude/CLAUDE.md"
+run --with-rules
+{ echo first; cat "$HOME/.claude/CLAUDE.md"; printf 'caf\351 \000 end'; } > "$tmp/new"
+cat "$tmp/new" > "$HOME/.claude/CLAUDE.md"
+run --uninstall
+same "only the import line goes" "$(printf 'first\n\nold\ncaf\351 \000 end' | cksum)" "$(cksum < "$HOME/.claude/CLAUDE.md")"
 
 start "edits after install"
 lived_in

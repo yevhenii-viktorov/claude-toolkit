@@ -18,16 +18,17 @@ permission prompts still apply, unless you've turned them off.
 | `modernize` | Rebases an old pull request and force-pushes the branch. |
 | `takeover` | Continues someone else's branch or pull request with `modernize`, `file-pr` and `babysit-pr`. |
 | `file-pr` | Opens a real pull request, not a draft, and names the AI model in the description. |
-| `babysit-pr` | Pushes fixes for review findings and CI failures, replies to review comments from your account and resolves them. It merges only if you asked for that. |
+| `babysit-pr` | Rebases the branch and pushes fixes for review findings and CI failures, replies to review comments from your account and resolves them. It merges only if you asked for that. |
 | `council` | Sends the work to at least two models, applies the advice your agent agrees with and repeats, up to three rounds. **Every round is paid usage on each model.** |
 | `sol-loop` | Up to three review rounds with GPT Sol, or five for things like security and data loss. That's paid usage too. |
+| `golang-code-review`, `java-code-review` | When you point them at a pull request, they can check out its branch and run its build and tests. **That runs the author's code on your machine**, so be careful with strangers' pull requests. |
 | `claude-handoff` | Starts a new Claude session in the background. |
 | `catch-up` | Sends your whole conversation to subagents, one for each part of it. "Where are we?" is enough to start it. |
 | `brainstorm` | Commits the plan it wrote to your current branch. |
 | `ui-ux-pro-max` | Tells the agent to install Python if you don't have it. |
 | `product-video` | Downloads a 35 GB video model the first time. |
 
-Force pushes use `--force-with-lease`, so they stop if somebody else pushed to the branch in the meantime.
+`full-send`, `full-stop` and `modernize` force-push with `--force-with-lease`, so the push stops if somebody else pushed to the branch in the meantime.
 
 If you don't want one of these, [copy only the skills you like](#picking-single-skills) instead of
 running the installer.
@@ -39,7 +40,7 @@ need nothing else. These need more:
 
 | Skill | Needs |
 |-------|-------|
-| `full-send`, `full-stop`, `file-pr`, `babysit-pr`, `modernize`, `takeover`, `leaving-pr-comments`, and the Go and Java reviews when you point them at a pull request | [`gh`](https://cli.github.com), signed in |
+| `full-send`, `full-stop`, `file-pr`, `babysit-pr`, `modernize`, `takeover`, `leaving-pr-comments`, and `sol-loop` and the Go and Java reviews when you point them at a pull request | [`gh`](https://cli.github.com), signed in |
 | `babysit-pr` | `python3`. By default it waits for a review from the Greptile or Macroscope bot, and `--until green` is for repos without one. |
 | `council` | Models from two providers, for example Claude and GPT. With one provider it asks before running a weaker version. |
 | `sol-loop`, `full-send`, `full-stop` | GPT Sol |
@@ -62,11 +63,11 @@ cd claude-toolkit
 
 This links every skill into `~/.claude/skills/` (Claude Code) and `~/.codex/skills/` (Codex), for whichever
 of the two you have. If you already have a skill with the same name, yours is moved to
-`~/.local/share/claude-toolkit/backups/` and the script tells you. Your `CLAUDE.md` and `AGENTS.md` aren't
+`~/.local/share/claude-toolkit-backups/` and the script tells you. Your `CLAUDE.md` and `AGENTS.md` aren't
 touched.
 
 Keep the clone where it is, because the links point into it. To move it, uninstall first and install again
-from the new place.
+from the new place. Editing a linked skill edits the clone.
 
 ### Adding my rules too
 
@@ -80,6 +81,8 @@ This makes every session follow [`CLAUDE.md`](./CLAUDE.md):
   stays below it.
 - **Codex**: your `~/.codex/AGENTS.md` is **replaced** by a link to the file, because Codex doesn't follow
   imports. Yours goes to the backup folder, and Codex won't read it until you uninstall.
+
+The script refuses if the path to the clone has a space in it, or if your `CLAUDE.md` is a link to an `AGENTS.md`.
 
 Read the file before you do this. Sections 1 to 6 are for anybody, but section 7 and "T3 Code Threads" are how
 I personally like to work: my Gmail for alerts, Go instead of Python, no em dashes. Copying sections 1 to 6
@@ -101,7 +104,11 @@ again to pick up new skills and drop removed ones. If you added the rules, they 
 ```
 
 This removes the links and the rules import, and puts back every skill and `AGENTS.md` it had moved away.
-Things you added or changed yourself since then stay. After that you can delete the clone.
+What you added to `~/.claude` and `~/.codex` since then stays. If you edited files in the clone, the script lists
+them, so save those before you delete it. Run it from the same folder you installed from.
+
+Installs from before this option existed kept replaced files in `~/.Trash` (macOS) or as
+`claude-toolkit-replaced-*` in the backup folder. Those you have to move back by hand.
 
 ### Picking single skills
 
