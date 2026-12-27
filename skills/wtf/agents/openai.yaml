@@ -1,0 +1,5 @@
+interface:
+  display_name: "WTF"
+  short_description: "Stop and explain what is going on"
+policy:
+  allow_implicit_invocation: false
