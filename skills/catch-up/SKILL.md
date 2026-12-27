@@ -34,6 +34,8 @@ Leave reader.md and merge.md to the subagents: reading them here only fills this
 
 ## 4. Brief
 
+Delete the record from the dump folder, since it holds everything ever pasted into the chat: `rm -f <dump folder>/transcript.txt <dump folder>/slice-*.txt`. Keep `brief.md` and the notes.
+
 Give the user the brief as your reply, in full: the rules list is the part most worth keeping. Add anything only you know, such as tasks started in this session that are still running. Close with the brief's path, so after the next compaction you can re-read it rather than lose the picture again.
 
 When the thread is far too long (compacted twice or more, or more than 50 messages from the user), add one line saying so and that `handoff` would start a fresh thread. Say it once and move on.

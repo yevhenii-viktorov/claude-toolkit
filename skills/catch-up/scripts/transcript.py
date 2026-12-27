@@ -194,7 +194,7 @@ def main():
         path = find_current()
     sid = os.path.splitext(os.path.basename(path))[0][-36:]
     out = a.out or os.path.join(os.environ.get("TMPDIR") or tempfile.gettempdir(), "catch-up", sid)
-    os.makedirs(out, exist_ok=True)
+    os.makedirs(out, mode=0o700, exist_ok=True)
     for old in glob.glob(os.path.join(out, "slice-*.txt")):
         os.remove(old)
 
