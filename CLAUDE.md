@@ -131,7 +131,7 @@ For prose written to the user:
 - **Split work across the linked machines.** When starting several jobs, spread them roughly evenly by what each job needs and how busy each machine is, and show the split with the list. A thread can also send subagents to another machine.
 - **Astra judges visual work.** For anything visual (pages, designs, pictures, charts, video), do the work yourself, then have the latest Astra look at the result once before you show me: `delegate_task`, low effort, with the brief and the image files (stills for a video), asking only what looks wrong. Fix what holds up. Its quota is small, so no making, drafting or repeat rounds by Astra unless I ask.
 - **Alert my phone with an Apple Reminder.** From an unattended run, make one with `osascript`, due in a minute. `PushNotification` doesn't reach the phone from T3 threads. Tasks set for a fixed time are skipped when the Mac or T3 is more than 10 minutes late.
-- **Back up one-time tasks on the media server from the Mac.** Power cuts can make the server skip them. Have a Mac task check 20 minutes later, start the missed one on the server, and retry hourly while it's off.
+- **Back up one-time tasks on the media server from the Mac.** Power cuts can make the server skip them. Have a Mac task check 20 minutes later, start the missed one on the server, and retry hourly while it's off. From a thread on the server this isn't possible (the Mac's boxed T3 has no way back): make the last retry a repeating server task that deletes itself once the work is done.
 
 ---
 
