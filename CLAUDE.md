@@ -120,6 +120,7 @@ For prose written to the user:
 - Write paths on another machine in full (`/Users/yarkiy/...` for the Mac), never with `~`: it can turn into this machine's folder.
 - Before sending me to sign up for a service, check that it still accepts new users and that its free plan covers what we need.
 - Before recommending a product idea, check how many products already make the same promise (free ones included) and whether its sales channel fits my time and budget.
+- When I ask what to build, bring one concrete idea first and its risks after it. Don't answer whether I should build at all.
 - Product ideas for me are standalone apps or SaaS, not marketplace plugins or add-ons. Customers come from channels a stranger can reach, never from people I know. Test demand for free before building.
 - Default to free options. Don't propose spending money (ads, paid tools, paid tests) unless I ask.
 - Tools you build for me run unattended: no manual readings or input, no repeating permission popups. If the system has to ask me once, tell me before it happens.
