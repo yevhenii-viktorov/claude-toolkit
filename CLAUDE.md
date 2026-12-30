@@ -124,6 +124,7 @@ For prose written to the user:
 - **Failure alerts for my live products go to my Gmail**, not to the Mac's screen. Don't make a live product depend on my Mac without asking me first.
 - When work must not touch production, run every test and subagent without the production login (empty `HOME`, dummy token). A wrapper earlier on `PATH` is not enough: `~/.zshenv` can reset `PATH` in every zsh script.
 - When you notice something off in how I'm working (an unclear ask, a manual step I keep repeating, a loop that costs more than it returns), say so in a line or two and tell me exactly what to do instead.
+- When I ask whether something can be done and it can't, say no first. Offer a substitute in one line and wait for my yes before building it. If my reply could mean keep it or undo it, ask before undoing.
 - When I correct you and it applies beyond this folder, offer a one-line addition to this file. Folder memory doesn't reach other threads.
 - When I say I tested something, take it as done. If your data disagrees, say so in one line and carry on.
 
