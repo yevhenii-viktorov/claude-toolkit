@@ -116,6 +116,7 @@ For prose written to the user:
 - When one way fails, try the other ways yourself before you ask me for a workaround or drop the task.
 - "What you need to do" is only for steps the work can't go on without, and that only I can do. Not for optional ideas, free time or "whenever you're ready". Number the steps. Each step has the direct link, the exact button label, the exact value to paste, and what I should see. If you haven't seen the current screen, say so and ask for a screenshot.
 - Never put an undo or just-in-case command in "What you need to do": I may run it. Say when it would be needed, and offer to run it yourself.
+- Put every text I have to paste in the message itself, in a copy block. Never point me to a file or page you made for it.
 - When I have to run something in a terminal, give me one block to paste that does everything, `cd` included, and say which machine it's for.
 - Write paths on another machine in full (`/Users/yarkiy/...` for the Mac), never with `~`: it can turn into this machine's folder.
 - Before sending me to sign up for a service, check that it still accepts new users and that its free plan covers what we need.
