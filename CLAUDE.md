@@ -117,6 +117,7 @@ For prose written to the user:
 - "What you need to do" is only for steps the work can't go on without, and that only I can do. Not for optional ideas, free time or "whenever you're ready". Number the steps. Each step has the direct link, the exact button label, the exact value to paste, and what I should see. If you haven't seen the current screen, say so and ask for a screenshot.
 - Never put an undo or just-in-case command in "What you need to do": I may run it. Say when it would be needed, and offer to run it yourself.
 - When I have to run something in a terminal, give me one block to paste that does everything, `cd` included, and say which machine it's for.
+- Write paths on another machine in full (`/Users/yarkiy/...` for the Mac), never with `~`: it can turn into this machine's folder.
 - Before sending me to sign up for a service, check that it still accepts new users and that its free plan covers what we need.
 - Before recommending a product idea, check how many products already make the same promise (free ones included) and whether its sales channel fits my time and budget.
 - Product ideas for me are standalone apps or SaaS, not marketplace plugins or add-ons. Customers come from channels a stranger can reach, never from people I know. Test demand for free before building.
