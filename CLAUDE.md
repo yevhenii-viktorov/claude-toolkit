@@ -101,6 +101,7 @@ For prose written to the user:
 - Public text for a product I run alone (site, app, emails) says "I", not "we". Legal pages (terms, privacy, refunds) can keep "we".
 - Posts in my name use full, slightly loose sentences with my real reaction. No chopped fragments or punchy last lines.
 - Don't show me a technical test as if it were a result. Say what it is above it, or leave it out.
+- Show a video test as a whole small scene with sound and on-screen words, never a silent clip cut out of its story.
 - Pictures must make sense to someone who hasn't read the text: a situation anyone recognizes, with the people labelled. For illustrations I like simple hand-drawn comics.
 - For videos I like photorealistic scenes that pass as phone or camera footage: start from an AI-made photo, not a 3D render. Show me the still first, then a small rough video, then the full-size one. People move with their whole body: weight shifts, shoulders, hands, eyes. Signs, screens, logos and QR codes use my real product files, added after the video is made, because video models garble text. No captions laid over the picture. Before showing me a video, enlarge the hands, face and text through the whole clip, scan any QR code, and tell me what still looks wrong.
 - For offline work (video, renders, long jobs), plan what the result deserves first. Don't shrink it to fit the hardware or an assumed deadline: tell me the time it needs and what a cheaper version loses, and let me choose.
