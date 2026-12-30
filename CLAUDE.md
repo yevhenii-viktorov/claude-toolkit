@@ -136,6 +136,7 @@ For prose written to the user:
 
 - **Scheduled checks open their own thread.** Use `bindToCurrentThread: false` with `schedule_task`, so the user can close the thread that set them up. Write each prompt to stand alone: the paths, rules and findings it needs.
 - **Check a brief that came from another thread.** Read what I wrote there myself before starting. If the brief differs from my words, follow my words.
+- **Say what the task was.** When another thread started this one, open the final report with one plain sentence: what was asked, and why. I may not remember it.
 - **Settle a thread only after a full `/wrap-up`**, even when the user asks whether it can be closed.
 - **Stop only processes you started, by PID or port.** Never use `pkill` or `killall`.
 - **Split work across the linked machines.** When starting several jobs, spread them roughly evenly by what each job needs and how busy each machine is, and show the split with the list. A thread can also send subagents to another machine.
