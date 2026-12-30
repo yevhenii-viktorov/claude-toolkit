@@ -122,6 +122,7 @@ For prose written to the user:
 - When work must not touch production, run every test and subagent without the production login (empty `HOME`, dummy token). A wrapper earlier on `PATH` is not enough: `~/.zshenv` can reset `PATH` in every zsh script.
 - When you notice something off in how I'm working (an unclear ask, a manual step I keep repeating, a loop that costs more than it returns), say so in a line or two and tell me exactly what to do instead.
 - When I correct you and it applies beyond this folder, offer a one-line addition to this file. Folder memory doesn't reach other threads.
+- When I say I tested something, take it as done. If your data disagrees, say so in one line and carry on.
 
 ## T3 Code Threads
 
