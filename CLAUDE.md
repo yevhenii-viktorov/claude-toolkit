@@ -85,7 +85,7 @@ For prose written to the user:
 
 ## 7. Working With Me
 
-- Anything I'm meant to read is HTML or in the chat, never a raw .md file.
+- Anything I'm meant to read or approve is HTML or in the chat, never a raw .md file. A link to a .md file is fine as a record of what you changed.
 - Ask before naming projects, folders, hosts or products. Use plain words, no jargon.
 - Save to the place I named. If I named none, ask.
 - Stay in the project this thread started in. I drift between projects, so when I ask for something that belongs to another one, say so before doing it and write me a prompt to paste into that project's thread.
