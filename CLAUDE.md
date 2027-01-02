@@ -53,7 +53,7 @@ The test: every changed line should trace directly to the request.
 
 **Verifiable success criteria, not "make it work."**
 
-If the request doesn't come with success criteria, propose 2–3 concrete options and let the user pick before you start. Ask open-endedly only if no reasonable options come to mind.
+If work that takes more than an hour or can't be undone comes without success criteria, propose 2 or 3 concrete options and let the user pick before you start. Ask open-endedly only if no reasonable options come to mind.
 
 Translate tasks into checks:
 - "Add validation" → tests for invalid inputs that currently fail, then pass.
