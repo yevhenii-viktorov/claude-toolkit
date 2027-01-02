@@ -1,6 +1,6 @@
 ---
 name: research-validated-saas-ideas
-description: Find a ranked top 5 of self-serve SaaS ideas in already-validated markets, each winning on one visible edge over a paying incumbent, buildable in two weeks and priced $3 to $15/mo. Use when the user asks for validated SaaS ideas, asks what SaaS to build next, wants a fallback startup idea, or wants to apply the "better Linktree alternative" playbook. Not for judging one idea the user already has (solo-business-research) or for "expand this idea", which means imagining and challenging it with no scores or pricing.
+description: Find a ranked top 5 of self-serve SaaS ideas in already-validated markets, each winning on one visible edge over a paying incumbent, buildable in two weeks and priced $3 to $15/mo. Use when the user asks for validated SaaS ideas, asks what to build next, wants you to suggest or recommend any product idea, wants a fallback startup idea, or wants to apply the "better Linktree alternative" playbook. Not for judging one idea the user already has (solo-business-research) or for "expand this idea", which means imagining and challenging it with no scores or pricing.
 ---
 
 # Validated SaaS ideas
@@ -8,6 +8,12 @@ description: Find a ranked top 5 of self-serve SaaS ideas in already-validated m
 Find ideas that follow one proven playbook: a solo founder built a better-looking Linktree alternative in two weeks, charged ~$5/mo and grew it to $31.5K MRR. The validation is the incumbent's paying customers plus searchable demand. Customer interviews are out of scope: the paid plan and the ads answer the question after launch.
 
 An **edge** is the one thing you do better than the incumbent, visible in a screenshot or a one-line pitch: design, honest pricing, a removed paywall, speed, simplicity, privacy, an AI-native workflow, or a neglected segment.
+
+## House rules for any product idea
+
+- **Asked what to build, with no list requested:** bring one concrete idea first and its risks after it, checked against the rules below, and skip the ranked top 5. Do not answer whether they should build at all.
+- **Standalone apps or SaaS only**, not marketplace plugins or add-ons. Customers come from channels a stranger can reach, never from people the user knows. Test demand for free before building.
+- **Before recommending any idea**, check how many products already make the same promise (free ones included) and whether its sales channel fits the user's time and budget.
 
 ## 1. Set the frame
 

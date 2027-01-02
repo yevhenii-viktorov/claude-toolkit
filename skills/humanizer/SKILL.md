@@ -32,7 +32,8 @@ The goal is the user's voice, not a generic human one. Their own writing is the 
    No queue: ask for two or three things the user wrote themselves, or use the rules below alone and say so.
 2. **Their words are the skeleton.** When the user gives their own first sentence, notes, or a dictated answer, follow "When the writer gives you notes or a voice memo" below. Keep their sentence whole even when it is rough; fix only typos and grammar.
 3. **Reactions come only from the user.** What they felt, a joke, an opinion, a "pretty eye-opening": each must be in their words, their notes, or an earlier post about the same event. When the draft needs one and you don't have it, ask one question ("What did you actually think when you saw that?"). If nobody can answer, leave the reaction out and list the question under the text.
-4. **Learn from a rejection.** When the user sends a draft back, propose one line for their writing guide that would have prevented it. They decide whether it goes in. Never rewrite their voice description yourself.
+4. **Full, slightly loose sentences** with the user's real reaction. No chopped fragments or punchy last lines.
+5. **Learn from a rejection.** When the user sends a draft back, propose one line for their writing guide that would have prevented it. They decide whether it goes in. Never rewrite their voice description yourself.
 
 ## Interview mode
 

@@ -1,6 +1,6 @@
 ---
 name: product-video
-description: Make a short photorealistic video of a person using or placing a product, with the real sign, logo or QR code printed in. Use when the user asks for a product video, a realistic video or clip, or to animate a photo.
+description: Make a short photorealistic video of a person using or placing a product, with the real sign, logo or QR code printed in. Use when the user asks for a product video, a realistic video or clip, or to animate a photo, and before making, testing or showing any other video or long render.
 ---
 
 # Product video
@@ -8,6 +8,17 @@ description: Make a short photorealistic video of a person using or placing a pr
 Two photos in, one 5 second clip out. A local model moves the person between a **start** photo and an **end** photo while the product panel stays blank. The real artwork is printed onto the panel last, because video models garble text and break QR codes.
 
 Everything runs free on an Apple Silicon Mac (tested on an M1 Max with 64 GB). `scripts/setup.sh` installs the model (35 GB) into `~/.local/share/product-video`; run it if that folder is missing.
+
+## House rules for any video or long render
+
+These hold even when the steps below do not fit the job.
+
+- **Plan what the result deserves first.** Do not shrink it to fit the hardware or an assumed deadline. Tell the user the time it needs and what a cheaper version loses, and let them choose. This covers renders and other long offline jobs too.
+- **Realistic means phone or camera footage**: start from an AI-made photo, not a 3D render. Show the still, then a small rough video, then the full-size one.
+- **People move with their whole body**: weight shifts, shoulders, hands, eyes.
+- **Signs, screens, logos and QR codes use the real product files**, added after the video is made. No captions laid over the picture.
+- **Show a test as a whole small scene** with sound and on-screen words, never a silent clip cut out of its story.
+- **Before showing it**, do the enlarged check in step 7 and say what still looks wrong.
 
 ## 1. Brief
 
